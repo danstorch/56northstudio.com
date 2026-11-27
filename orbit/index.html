@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit — The ad-free social network for your life</title>
+<meta name="description" content="Orbit is the ad-free social network for your life, not your attention. Friends and family only. Nothing goes viral. Made by 56North Studio in Boulder, Colorado.">
+<meta name="theme-color" content="#F3F1EA">
+<meta property="og:title" content="Orbit — The ad-free social network for your life">
+<meta property="og:description" content="Friends and family only. Nothing goes viral. No ads, ever.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F3F1EA;
+  --paper-2:#FFFFFF;
+  --ink:#111111;
+  --ink-2:#6B6B66;
+  --rule:rgba(17,17,17,.08);
+  --accent:#C8461E;
+  --app:#E8552F;            /* Orbit's orange, from the icon */
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.25rem,.75rem + 2.5vw,3rem);
+  --rail:calc(var(--pad) + .4rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper);scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:.9375rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 119px,var(--rule) 119px 120px),
+    repeating-linear-gradient(90deg,transparent 0 119px,var(--rule) 119px 120px);
+}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--ink);color:var(--paper)}
+.cap{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:100%;max-width:80rem;margin-inline:auto;padding-inline:var(--pad)}
+b{font-weight:500;color:var(--ink)}
+
+/* ================= HEADER ================= */
+.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.5rem}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}
+.brand:hover{color:var(--accent)}
+.readout{display:none;gap:1.5rem;color:var(--ink-2)}
+@media (min-width:56em){.readout{display:flex}}
+.nav{display:none;gap:1.5rem;font-size:.8125rem}
+.nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-color:transparent;transition:text-decoration-color .3s,color .3s}
+.nav a:hover{color:var(--accent);text-decoration-color:currentColor}
+@media (min-width:48em){.nav{display:flex}}
+
+/* ================= HERO ================= */
+.hero{position:relative;padding:clamp(2rem,1rem + 3vw,4rem) 0 0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink)}
+.hero .wrap{display:grid;gap:3rem;align-items:end}
+@media (min-width:60em){.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4rem}}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding-bottom:clamp(3rem,2rem + 4vw,6rem)}
+.appmark{display:flex;align-items:center;gap:1rem}
+.appmark img{width:4.5rem;height:4.5rem;filter:drop-shadow(0 14px 20px rgba(17,17,17,.25))}
+.appmark span{display:flex;flex-direction:column;gap:.2rem}
+.appmark .meta{color:var(--ink-2)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.75rem,1.5rem + 6vw,6.5rem);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.hero .lede{max-width:44ch;line-height:1.7}
+.badges{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.25rem;background:var(--ink);color:var(--paper);font-weight:500;font-size:.875rem;transition:background .3s,transform .7s var(--ease)}
+.badge:hover{background:var(--accent);transform:translateY(-2px)}
+.badge svg{width:1.1em;height:1.1em}
+.badge--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.badge--ghost:hover{background:var(--ink);color:var(--paper)}
+.badges .note{color:var(--ink-2);font-size:.75rem}
+
+/* the hero phone stands on the line */
+.hero-shot{display:flex;justify-content:center;align-items:flex-end}
+/* phones: real screenshots from Device Hub, bezels and all. The page draws no frame of its own; the PNG's
+   transparent corners and its own bezel do the work, and the shadow follows the alpha. iPhone 17 Pro screen
+   is 1206×2622; the framed capture is a little taller than that, so no aspect ratio is forced here. */
+.phone{
+  position:relative;width:clamp(14rem,10rem + 14vw,19rem);
+  filter:drop-shadow(0 40px 50px rgba(17,17,17,.35));
+}
+.phone img,.phone video{display:block;width:100%;height:auto}
+.phone .ph{display:none;aspect-ratio:1206/2622;border:1.5px dashed var(--ink);border-radius:14% / 6.5%;place-items:center;color:var(--ink-2);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.5}
+.phone.no-img img{display:none}
+.phone.no-img .ph{display:grid}
+.hero-shot .phone{margin-bottom:1.5rem}
+
+/* ================= FEATURES: the rail ================= */
+.rail{position:relative;padding:clamp(4rem,3rem + 4vw,7rem) 0 2rem}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:var(--rail);width:2px;background:var(--ink)}
+.rail::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--rail) - 8px);width:18px;background-image:repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 120px)}
+.feature{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:clamp(5rem,3rem + 7vw,10rem);display:grid;gap:2.5rem;align-items:center}
+@media (min-width:56em){
+  .feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(3rem,2rem + 4vw,6rem)}
+  .feature--flip .feature-copy{order:2}
+  .feature--flip .feature-shot{order:1}
+}
+.feature .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.feature-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;max-width:40rem}
+.feature-copy .fig{color:var(--ink-2)}
+.feature-copy h3{color:var(--accent);font-weight:500}
+.feature-copy h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.25rem + 3.2vw,3.75rem);line-height:.95;letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
+.feature-copy p{max-width:42ch;line-height:1.7}
+.feature-copy .more{min-height:44px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:underline;text-underline-offset:5px;font-size:.8125rem}
+.feature-copy .more:hover{color:var(--accent)}
+.feature-shot{display:flex;justify-content:center;align-items:flex-start;gap:clamp(1rem,.5rem + 2vw,2rem)}
+.feature-shot .phone:nth-child(2){margin-top:clamp(2rem,1rem + 3vw,4rem)}
+.stat{position:absolute;z-index:2;background:var(--paper-2);border:1.5px solid var(--ink);padding:.6rem .8rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 20px 30px -24px rgba(17,17,17,.5);white-space:nowrap}
+.stat b{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:-.02em;font-weight:800;text-transform:none;line-height:1.1}
+.feature-shot{position:relative}
+.stat--tl{left:-1rem;top:18%}
+.stat--br{right:-1rem;bottom:14%}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);max-width:28rem;width:100%}
+.kinds li{padding:.75rem 0;border-bottom:1px solid var(--ink);font-size:.875rem}
+.kinds li:nth-child(odd){border-right:1px solid var(--ink);padding-right:1rem}
+.kinds li:nth-child(even){padding-left:1rem}
+
+/* ================= "AND A WHOLE LOT MORE" grid ================= */
+.more-grid{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:clamp(5rem,3rem + 7vw,10rem)}
+.more-grid .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.more-grid h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.25rem + 3.2vw,3.75rem);line-height:.95;letter-spacing:-.04em;margin-bottom:2rem}
+.cells{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ink);background:var(--paper)}
+@media (min-width:40em){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64em){.cells{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cell{padding:1.5rem;border-bottom:1px solid var(--ink);display:flex;flex-direction:column;gap:.5rem}
+.cell h3{font-family:var(--display);font-weight:800;font-size:1.375rem;letter-spacing:-.025em;line-height:1.1}
+.cell p{font-size:.875rem;line-height:1.6;color:var(--ink-2)}
+.cell p b{color:var(--ink)}
+@media (min-width:40em){.cell:nth-child(odd){border-right:1px solid var(--ink)}}
+@media (min-width:64em){.cell:nth-child(odd){border-right:0}.cell:not(:nth-child(3n)){border-right:1px solid var(--ink)}.cell:nth-last-child(-n+3){border-bottom:0}}
+@media (min-width:40em) and (max-width:63.99em){.cell:nth-last-child(-n+2){border-bottom:0}}
+@media (max-width:39.99em){.cell:last-child{border-bottom:0}}
+
+/* ================= PEOPLE (testimonials) ================= */
+.people{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:clamp(5rem,3rem + 7vw,10rem)}
+.people .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.people h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.25rem + 3.2vw,3.75rem);line-height:.95;letter-spacing:-.04em;margin-bottom:.75rem;max-width:18ch;text-wrap:balance}
+.people .lede{color:var(--ink-2);max-width:48ch;margin-bottom:2rem}
+.quotes{display:grid;gap:1.5rem}
+@media (min-width:56em){.quotes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.quote{display:flex;flex-direction:column;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--ink)}
+.quote p{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em}
+.quote p b{font-weight:800}
+.quote cite{font-style:normal;color:var(--ink-2);font-size:.8125rem}
+
+/* ================= PRICE + CLOSE ================= */
+.close{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:4rem;display:grid;gap:2.5rem;align-items:start}
+@media (min-width:56em){.close{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem}}
+.close .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.close h2{font-family:var(--display);font-weight:800;font-size:clamp(2.25rem,1.25rem + 4.5vw,5rem);line-height:.92;letter-spacing:-.045em;max-width:14ch;text-wrap:balance}
+.close p{max-width:42ch;margin-top:1rem;line-height:1.7}
+.block{width:100%;border:1.5px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:7rem 1fr;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.block span{padding:.8rem .9rem;border-bottom:1px solid var(--ink);min-height:44px;display:flex;align-items:center}
+.block span:nth-child(odd){border-right:1px solid var(--ink)}
+.block span:nth-last-child(-n+2){border-bottom:0}
+.block .big{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-transform:none}
+
+.back{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem)}
+.back .tick{position:absolute;left:calc(var(--rail) - 6px);top:.6rem;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}
+.back a{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,1.25rem + 1.5vw,2.25rem);letter-spacing:-.03em;display:inline-flex;align-items:center;gap:.75rem;min-height:44px}
+.back a:hover{color:var(--accent)}
+.back a svg{width:.9em;height:.9em}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;padding:2rem var(--pad);border-top:1px solid var(--ink);color:var(--ink-2);margin-top:3rem}
+
+/* ================= MOTION ================= */
+@media (prefers-reduced-motion:no-preference){
+  .hero::after{transform:scaleX(0);transform-origin:left;animation:draw 1.4s var(--ease) .1s both}
+  @keyframes draw{to{transform:scaleX(1)}}
+  .hero-copy>*{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) both}
+  .hero-copy>*:nth-child(1){animation-delay:.3s}.hero-copy>*:nth-child(2){animation-delay:.4s}.hero-copy>*:nth-child(3){animation-delay:.5s}.hero-copy>*:nth-child(4){animation-delay:.6s}
+  .hero-shot .phone{opacity:0;transform:translateY(60px);animation:rise 1.1s var(--ease) .5s both}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*110ms)}
+  .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/">56North Studio</a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#feed">Feed</a><a href="#share">Share</a><a href="#private">Private</a><a href="#more">More</a><a href="#price">Price</a>
+    </nav>
+    <div class="readout cap" aria-hidden="true"><span>56° 22′ N</span><span>Station 03</span><span>Orbit</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="appmark">
+          <img src="../icons/orbit.png" alt="" decoding="async">
+          <span><b style="font-family:var(--display);font-size:1.25rem;font-weight:800;letter-spacing:-.02em">Orbit</b><span class="meta cap">Station 03 · iOS</span></span>
+        </div>
+        <h1 id="h1">The social network for your life, not your attention.</h1>
+        <p class="lede">Orbit is made by a small studio in Boulder, Colorado, for the people you'd call, text or send a photo to anyway. <b>Friends and family only.</b> <b>Nothing goes viral.</b> <b>No ads, ever.</b></p>
+        <div class="badges">
+          <a class="badge" href="mailto:hello@56northstudio.com?subject=Orbit%20beta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2.1 1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg>Join the TestFlight beta</a>
+          <a class="badge badge--ghost" href="#feed">See how it works</a>
+          <span class="note cap">App Store · [LAUNCH DATE]</span>
+        </div>
+      </div>
+      <!--
+        SCREENSHOTS: ../apps/orbit-1.png … orbit-6.png, exported from Device Hub WITH the device frame
+        (iPhone 17 Pro, 1206×2622 screen inside the bezel, transparent corners). The page adds no frame.
+        A recording: <video src="../apps/orbit-2.mp4" autoplay muted loop playsinline></video> in place of an <img>.
+      -->
+      <figure class="hero-shot">
+        <div class="phone"><img src="../apps/orbit-1.png" alt="Orbit's home feed" decoding="async"><span class="ph">Fig. 1<br>Home feed</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="rail">
+
+    <!-- 01 the feed -->
+    <article class="feature" id="feed">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 2</span>
+        <h3 class="cap">The feed</h3>
+        <h2>Only the people you chose. In the order it happened.</h2>
+        <p>Your feed is your orbit: the friends and family you added, and no one else. <b>No suggested accounts, no strangers, no algorithm</b> deciding what you see or when. The newest thing is at the top. That's the whole rule.</p>
+      </div>
+      <figure class="feature-shot">
+        <span class="stat stat--tl" aria-hidden="true"><b>0</b>ads in your feed</span>
+        <div class="phone reveal" style="--i:1"><img src="../apps/orbit-2.png" alt="Orbit feed" loading="lazy" decoding="async"><span class="ph">Fig. 2<br>Feed</span></div>
+      </figure>
+    </article>
+
+    <!-- 02 what you share -->
+    <article class="feature feature--flip" id="share">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 3–4</span>
+        <h3 class="cap">What you share</h3>
+        <h2>The small stuff. Which is the good stuff.</h2>
+        <p>A photo. A minute of video. Where you are, who you're with, what you're listening to, what you're reading. <b>The things you'd mention if you were in the same room.</b> One plus button, and you're done.</p>
+        <ul class="kinds" aria-label="Kinds of post">
+          <li>Photo</li><li>Video, up to 60 s</li>
+          <li>Place</li><li>People you're with</li>
+          <li>Music</li><li>Reading</li>
+          <li>Thought</li><li>Link</li>
+        </ul>
+      </div>
+      <figure class="feature-shot">
+        <div class="phone reveal" style="--i:1"><img src="../apps/orbit-3.png" alt="Composing a post in Orbit" loading="lazy" decoding="async"><span class="ph">Fig. 3<br>New post</span></div>
+        <div class="phone reveal" style="--i:2"><img src="../apps/orbit-4.png" alt="A music post in Orbit" loading="lazy" decoding="async"><span class="ph">Fig. 4<br>Music</span></div>
+      </figure>
+    </article>
+
+    <!-- 03 private -->
+    <article class="feature" id="private">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 5</span>
+        <h3 class="cap">Private by design</h3>
+        <h2>Nothing goes viral. Nothing can.</h2>
+        <p>There's no public profile, no share-to-outside button, no way for a post to leave your circle. <b>If it's in Orbit, it stays in Orbit.</b> Every account is a person someone invited, so there are no bots and nothing to game.</p>
+        <a class="more" href="#more">What we don't do <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:.9em;height:.9em"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="feature-shot">
+        <span class="stat stat--br" aria-hidden="true"><b>Invite only</b>no public accounts</span>
+        <div class="phone reveal" style="--i:1"><img src="../apps/orbit-5.png" alt="Orbit friends list" loading="lazy" decoding="async"><span class="ph">Fig. 5<br>Friends</span></div>
+      </figure>
+    </article>
+
+    <!-- 04 your page -->
+    <article class="feature feature--flip" id="page">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 6</span>
+        <h3 class="cap">Your orbit</h3>
+        <h2>A page that's yours, not a profile that's theirs.</h2>
+        <p>A cover photo, a picture of you, and everything you've shared, back through time. <b>Tap a friend to see theirs.</b> No follower counts, no metrics, nothing to perform for.</p>
+      </div>
+      <figure class="feature-shot">
+        <div class="phone reveal" style="--i:1"><img src="../apps/orbit-6.png" alt="An Orbit profile page" loading="lazy" decoding="async"><span class="ph">Fig. 6<br>Your orbit</span></div>
+      </figure>
+    </article>
+
+    <!-- ================= AND A WHOLE LOT MORE ================= -->
+    <section class="more-grid" id="more">
+      <span class="tick" aria-hidden="true"></span>
+      <h2 class="reveal">And what we don't do.</h2>
+      <ul class="cells">
+        <li class="cell reveal" style="--i:0"><h3>No ads</h3><p>Not now, not later, not "just a few." <b>Orbit is paid for by the people who use it,</b> which is the only way to keep it that way.</p></li>
+        <li class="cell reveal" style="--i:1"><h3>No algorithm</h3><p>Nothing is ranked, boosted or buried. The feed is chronological, and <b>it ends.</b></p></li>
+        <li class="cell reveal" style="--i:2"><h3>No bots</h3><p>Every account was invited by a person. <b>No sign-up page for strangers to find.</b></p></li>
+        <li class="cell reveal" style="--i:3"><h3>No selling your data</h3><p>We don't have advertisers, so <b>there's no one to sell it to.</b> [LINK TO PRIVACY POLICY]</p></li>
+        <li class="cell reveal" style="--i:4"><h3>No infinite scroll</h3><p>When you've seen what your people posted, you're caught up. <b>Put the phone down.</b></p></li>
+        <li class="cell reveal" style="--i:5"><h3>Native iOS</h3><p>Built with SwiftUI by a studio that uses it every day. <b>Camera, photos, weather, music</b>, the way iPhone does them.</p></li>
+      </ul>
+    </section>
+
+    <!-- ================= PEOPLE ================= -->
+    <section class="people" id="people">
+      <span class="tick" aria-hidden="true"></span>
+      <h2 class="reveal">From the people already in the beta.</h2>
+      <p class="lede reveal" style="--i:1">Orbit is in a private TestFlight with a few dozen friends and families. [REPLACE THESE THREE WITH REAL QUOTES, WITH PERMISSION.]</p>
+      <div class="quotes">
+        <blockquote class="quote reveal" style="--i:1"><p>[QUOTE. Bold the phrase that matters.]</p><cite>[First name, relation]</cite></blockquote>
+        <blockquote class="quote reveal" style="--i:2"><p>[QUOTE.]</p><cite>[First name, relation]</cite></blockquote>
+        <blockquote class="quote reveal" style="--i:3"><p>[QUOTE.]</p><cite>[First name, relation]</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- ================= PRICE + CLOSE ================= -->
+    <section class="close" id="price">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="reveal">
+        <h2>Pay for the app. Not with your attention.</h2>
+        <p>Orbit costs about what a coffee does, once a month. That's the deal that makes everything above possible, and it's the only deal there is.</p>
+        <div class="badges">
+          <a class="badge" href="mailto:hello@56northstudio.com?subject=Orbit%20beta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2.1 1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg>Join the TestFlight beta</a>
+          <span class="note cap">iPhone · iOS 17 and up</span>
+        </div>
+      </div>
+      <div class="block reveal" style="--i:1" aria-label="Pricing">
+        <span>Trial</span><span class="big">[7 days]</span>
+        <span>Monthly</span><span class="big">[$3]</span>
+        <span>Yearly</span><span class="big">[$29]</span>
+        <span>Ads</span><span class="big">None</span>
+        <span>Status</span><span>Private beta on TestFlight</span>
+      </div>
+    </section>
+
+    <div class="back">
+      <span class="tick" aria-hidden="true"></span>
+      <a href="/"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3L2 8l5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to the line</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot cap">
+  <span>© <span id="year">2026</span> 56North Studio, LLC · Boulder, Colorado</span>
+  <span>Station 03 of 05</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('.phone'),function(el){
+    var img=el.querySelector('img');if(!img)return;
+    var fail=function(){el.classList.add('no-img');};
+    img.addEventListener('error',fail);
+    if(img.complete&&img.naturalWidth===0)fail();
+  });
+  var items=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -10% 0px',threshold:.1});
+    items.forEach(function(i){io.observe(i);});
+  }else{items.forEach(function(i){i.classList.add('in');});}
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

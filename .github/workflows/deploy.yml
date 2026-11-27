@@ -1,0 +1,71 @@
+name: Deploy (password-protected)
+
+# Source stays plain in this repo. On every push to main, this workflow encrypts
+# every HTML page with StatiCrypt using the SITE_PASSWORD secret and publishes
+# the encrypted copy to GitHub Pages. Visitors get a passphrase screen; the page
+# decrypts in their browser and the browser remembers it for 30 days.
+#
+# To go public later: delete the "Encrypt" step and change `path: encrypted`
+# to `path: .` in the upload step. Nothing else changes.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Encrypt every page
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          test -n "$SITE_PASSWORD" || { echo "SITE_PASSWORD secret is not set"; exit 1; }
+          # one plain copy of the site, one that will hold the encrypted pages
+          mkdir -p site encrypted
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'site' --exclude 'encrypted' --exclude 'Claude outputs' --exclude 'AppIcons' --exclude '.DS_Store' ./ site/
+          rsync -a site/ encrypted/
+          # overwrite every .html in encrypted/ with its encrypted twin (images and the rest stay as they are)
+          cd site
+          find . -name '*.html' -print0 | xargs -0 npx --yes staticrypt@3 \
+            --password "$SITE_PASSWORD" \
+            --short \
+            --remember 30 \
+            --template-title "56North Studio" \
+            --template-instructions "This site is in progress. Enter the passphrase to continue." \
+            --template-button "Enter" \
+            --template-color-primary "#111111" \
+            --template-color-secondary "#F3F1EA" \
+            --directory ../encrypted
+          cd ..
+          cp CNAME encrypted/CNAME
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: encrypted
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
