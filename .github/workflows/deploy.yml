@@ -41,18 +41,22 @@ jobs:
           mkdir -p site encrypted
           rsync -a --exclude '.git' --exclude '.github' --exclude 'site' --exclude 'encrypted' --exclude 'Claude outputs' --exclude 'AppIcons' --exclude '.DS_Store' ./ site/
           rsync -a site/ encrypted/
-          # overwrite every .html in encrypted/ with its encrypted twin (images and the rest stay as they are)
+          # overwrite every .html in encrypted/ with its encrypted twin (images and the rest stay as they are).
+          # One call per file, each with its own output folder: StatiCrypt drops the path otherwise,
+          # so orbit/index.html would land on top of index.html.
           cd site
-          find . -name '*.html' -print0 | xargs -0 npx --yes staticrypt@3 \
-            --password "$SITE_PASSWORD" \
-            --short \
-            --remember 30 \
-            --template-title "56North Studio" \
-            --template-instructions "This site is in progress. Enter the passphrase to continue." \
-            --template-button "Enter" \
-            --template-color-primary "#111111" \
-            --template-color-secondary "#F3F1EA" \
-            --directory ../encrypted
+          find . -name '*.html' | while read -r f; do
+            npx --yes staticrypt@3 "$f" \
+              --password "$SITE_PASSWORD" \
+              --short \
+              --remember 30 \
+              --template-title "56North Studio" \
+              --template-instructions "This site is in progress. Enter the passphrase to continue." \
+              --template-button "Enter" \
+              --template-color-primary "#111111" \
+              --template-color-secondary "#F3F1EA" \
+              --directory "../encrypted/$(dirname "$f")"
+          done
           cd ..
           cp CNAME encrypted/CNAME
 
