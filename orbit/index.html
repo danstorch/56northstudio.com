@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit — The ad-free social network for your life</title>
-<meta name="description" content="Orbit is the ad-free social network for your life, not your attention. Friends and family only. Nothing goes viral. Made by 56North Studio in Boulder, Colorado.">
+<title>Orbit — The private social network for your life</title>
+<meta name="description" content="Orbit is the private social network for your life, not your attention. Invite only. Nothing goes viral. Made by 56North Studio in Boulder, Colorado.">
 <meta name="theme-color" content="#F3F1EA">
-<meta property="og:title" content="Orbit — The ad-free social network for your life">
-<meta property="og:description" content="Friends and family only. Nothing goes viral. No ads, ever.">
+<meta property="og:title" content="Orbit — The private social network for your life">
+<meta property="og:description" content="Invite only. The private social network.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ b{font-weight:500;color:var(--ink)}
 /* ================= HERO ================= */
 .hero{position:relative;padding:clamp(2rem,1rem + 3vw,4rem) 0 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink)}
-.hero .wrap{display:grid;gap:3rem;align-items:end}
+.hero .wrap{display:grid;gap:3rem;align-items:center}
 @media (min-width:60em){.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4rem}}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding-bottom:clamp(3rem,2rem + 4vw,6rem)}
 .appmark{display:flex;align-items:center;gap:1rem}
@@ -80,7 +80,7 @@ b{font-weight:500;color:var(--ink)}
 .badges .note{color:var(--ink-2);font-size:.75rem}
 
 /* the hero phone stands on the line */
-.hero-shot{display:flex;justify-content:center;align-items:flex-end}
+.hero-shot{display:flex;justify-content:center;align-items:center;align-self:center}
 /* phones: real screenshots from Device Hub, bezels and all. The page draws no frame of its own; the PNG's
    transparent corners and its own bezel do the work, and the shadow follows the alpha. iPhone 17 Pro screen
    is 1206×2622; the framed capture is a little taller than that, so no aspect ratio is forced here. */
@@ -92,7 +92,7 @@ b{font-weight:500;color:var(--ink)}
 .phone .ph{display:none;aspect-ratio:1206/2622;border:1.5px dashed var(--ink);border-radius:14% / 6.5%;place-items:center;color:var(--ink-2);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.5}
 .phone.no-img img{display:none}
 .phone.no-img .ph{display:grid}
-.hero-shot .phone{margin-bottom:1.5rem}
+.hero-shot .phone{margin-bottom:clamp(3rem,2rem + 4vw,6rem)}
 
 /* ================= FEATURES: the rail ================= */
 .rail{position:relative;padding:clamp(4rem,3rem + 4vw,7rem) 0 2rem}
@@ -140,21 +140,17 @@ b{font-weight:500;color:var(--ink)}
 @media (min-width:40em) and (max-width:63.99em){.cell:nth-last-child(-n+2){border-bottom:0}}
 @media (max-width:39.99em){.cell:last-child{border-bottom:0}}
 
-/* ================= PEOPLE (testimonials) ================= */
-.people{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:clamp(5rem,3rem + 7vw,10rem)}
-.people .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
-.people h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.25rem + 3.2vw,3.75rem);line-height:.95;letter-spacing:-.04em;margin-bottom:.75rem;max-width:18ch;text-wrap:balance}
-.people .lede{color:var(--ink-2);max-width:48ch;margin-bottom:2rem}
-.quotes{display:grid;gap:1.5rem}
-@media (min-width:56em){.quotes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.quote{display:flex;flex-direction:column;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--ink)}
-.quote p{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em}
-.quote p b{font-weight:800}
-.quote cite{font-style:normal;color:var(--ink-2);font-size:.8125rem}
-
 /* ================= PRICE + CLOSE ================= */
 .close{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:4rem;display:grid;gap:2.5rem;align-items:start}
-@media (min-width:56em){.close{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem}}
+/* wide: copy on top, then the two plans in one row with their tops level; the back link sits under
+   the Free plan while the taller Ad-free plan runs on down the right */
+@media (min-width:56em){
+  .close{grid-template-columns:minmax(0,24rem) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:2.5rem 4rem}
+  .close-copy{grid-column:1/-1}
+  .close .block--free{grid-column:1;grid-row:2}
+  .close .plans{grid-column:2;grid-row:2/span 2}
+  .close .back{grid-column:1;grid-row:3}
+}
 .close .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
 .close h2{font-family:var(--display);font-weight:800;font-size:clamp(2.25rem,1.25rem + 4.5vw,5rem);line-height:.92;letter-spacing:-.045em;max-width:14ch;text-wrap:balance}
 .close p{max-width:42ch;margin-top:1rem;line-height:1.7}
@@ -163,6 +159,27 @@ b{font-weight:500;color:var(--ink)}
 .block span:nth-child(odd){border-right:1px solid var(--ink)}
 .block span:nth-last-child(-n+2){border-bottom:0}
 .block .big{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-transform:none}
+.plans{display:grid;gap:1.25rem;width:100%}
+.plans .note{display:block}
+.close .block--free{max-width:24rem}
+/* Ad-free block. Narrow: two columns, the paid features follow as further rows.
+   Wide: four columns on the same five rows, so every rule and every label lines up across. */
+.block.block--paid span{border-right:0;border-bottom:1px solid var(--ink)}
+.block.block--paid .big{border-left:1px solid var(--ink)}
+.block.block--paid .fv{grid-column:2;line-height:1.15;min-height:4.075rem}
+.block.block--paid .fk,.block.block--paid span:last-child{border-bottom:0}
+@media (min-width:75em){
+  .block.block--paid{grid-template-columns:7rem minmax(0,1fr) 9rem minmax(0,1.5fr)}
+  .block.block--paid .k{grid-column:1}
+  .block.block--paid .big{grid-column:2}
+  .block.block--paid .k:nth-child(9),.block.block--paid .big:nth-child(10){border-bottom:0}
+  .block.block--paid .fk{grid-column:3;grid-row:1}
+  .block.block--paid .fv{grid-column:4;grid-row:var(--r);border-left:0}
+  .block.block--paid::before{content:"";grid-column:3;grid-row:1/span 5;border-left:1.5px solid var(--ink);pointer-events:none}
+  .block.block--paid::after{content:"";grid-column:4;grid-row:1/span 5;border-left:1px solid var(--ink);pointer-events:none}
+}
+.close .back{padding:0}
+.close .back .tick{left:calc(-2.6rem - 6px);top:.6rem;background:var(--ink)}
 
 .back{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem)}
 .back .tick{position:absolute;left:calc(var(--rail) - 6px);top:.6rem;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}
@@ -185,7 +202,7 @@ b{font-weight:500;color:var(--ink)}
 </style>
 </head>
 
-<body>
+<body id="top">
 <header class="header">
   <div class="wrap">
     <a class="brand" href="/">56North Studio</a>
@@ -206,12 +223,12 @@ b{font-weight:500;color:var(--ink)}
           <img src="../icons/orbit.png" alt="" decoding="async">
           <span><b style="font-family:var(--display);font-size:1.25rem;font-weight:800;letter-spacing:-.02em">Orbit</b><span class="meta cap">Station 03 · iOS</span></span>
         </div>
-        <h1 id="h1">The social network for your life, not your attention.</h1>
-        <p class="lede">Orbit is made by a small studio in Boulder, Colorado, for the people you'd call, text or send a photo to anyway. <b>Friends and family only.</b> <b>Nothing goes viral.</b> <b>No ads, ever.</b></p>
+        <h1 id="h1">The private social network for your life, not your attention.</h1>
+        <p class="lede">Orbit is made by an independent studio in Boulder, Colorado, for the people closest to you. <b>Invite only.</b> <b>Nothing goes viral.</b> <b>Only content from those you care about.</b> Just $3/mo = ad-free</p>
         <div class="badges">
           <a class="badge" href="mailto:hello@56northstudio.com?subject=Orbit%20beta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2.1 1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg>Join the TestFlight beta</a>
           <a class="badge badge--ghost" href="#feed">See how it works</a>
-          <span class="note cap">App Store · [LAUNCH DATE]</span>
+          <span class="note cap">App Store · [LAUNCHING SOON]</span>
         </div>
       </div>
       <!--
@@ -234,11 +251,10 @@ b{font-weight:500;color:var(--ink)}
       <div class="feature-copy reveal">
         <span class="fig cap">Fig. 2</span>
         <h3 class="cap">The feed</h3>
-        <h2>Only the people you chose. In the order it happened.</h2>
-        <p>Your feed is your orbit: the friends and family you added, and no one else. <b>No suggested accounts, no strangers, no algorithm</b> deciding what you see or when. The newest thing is at the top. That's the whole rule.</p>
+        <h2>Content only from the people you chose.</h2>
+        <p>In chronological order, as it should be. <b>No algorithm</b> deciding what you see or when.</p>
       </div>
       <figure class="feature-shot">
-        <span class="stat stat--tl" aria-hidden="true"><b>0</b>ads in your feed</span>
         <div class="phone reveal" style="--i:1"><img src="../apps/orbit-2.png" alt="Orbit feed" loading="lazy" decoding="async"><span class="ph">Fig. 2<br>Feed</span></div>
       </figure>
     </article>
@@ -249,13 +265,13 @@ b{font-weight:500;color:var(--ink)}
       <div class="feature-copy reveal">
         <span class="fig cap">Fig. 3–4</span>
         <h3 class="cap">What you share</h3>
-        <h2>The small stuff. Which is the good stuff.</h2>
-        <p>A photo. A minute of video. Where you are, who you're with, what you're listening to, what you're reading. <b>The things you'd mention if you were in the same room.</b> One plus button, and you're done.</p>
+        <h2>Your stuff—which is the good stuff.</h2>
+        <p>A photo. A quick video. Your latest activity, what you're listening to, what you're reading. <b>Personal things you don't share on other platforms.</b></p>
         <ul class="kinds" aria-label="Kinds of post">
           <li>Photo</li><li>Video, up to 60 s</li>
-          <li>Place</li><li>People you're with</li>
-          <li>Music</li><li>Reading</li>
-          <li>Thought</li><li>Link</li>
+          <li>Workouts</li><li>Books</li>
+          <li>Music</li><li>Podcasts</li>
+          <li>Thoughts</li><li>Links</li>
         </ul>
       </div>
       <figure class="feature-shot">
@@ -270,12 +286,11 @@ b{font-weight:500;color:var(--ink)}
       <div class="feature-copy reveal">
         <span class="fig cap">Fig. 5</span>
         <h3 class="cap">Private by design</h3>
-        <h2>Nothing goes viral. Nothing can.</h2>
-        <p>There's no public profile, no share-to-outside button, no way for a post to leave your circle. <b>If it's in Orbit, it stays in Orbit.</b> Every account is a person someone invited, so there are no bots and nothing to game.</p>
+        <h2>Everything stays personal.</h2>
+        <p><b>Every account is a person someone invited,</b> so there are no bots and nothing to game.</p>
         <a class="more" href="#more">What we don't do <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:.9em;height:.9em"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <figure class="feature-shot">
-        <span class="stat stat--br" aria-hidden="true"><b>Invite only</b>no public accounts</span>
         <div class="phone reveal" style="--i:1"><img src="../apps/orbit-5.png" alt="Orbit friends list" loading="lazy" decoding="async"><span class="ph">Fig. 5<br>Friends</span></div>
       </figure>
     </article>
@@ -287,7 +302,7 @@ b{font-weight:500;color:var(--ink)}
         <span class="fig cap">Fig. 6</span>
         <h3 class="cap">Your orbit</h3>
         <h2>A page that's yours, not a profile that's theirs.</h2>
-        <p>A cover photo, a picture of you, and everything you've shared, back through time. <b>Tap a friend to see theirs.</b> No follower counts, no metrics, nothing to perform for.</p>
+        <p>Your growing library of music, podcasts, books and shows. See everything you've shared, back through time. <b>Tap a friend's name to see theirs.</b> No metrics, nothing to perform for. </p>
       </div>
       <figure class="feature-shot">
         <div class="phone reveal" style="--i:1"><img src="../apps/orbit-6.png" alt="An Orbit profile page" loading="lazy" decoding="async"><span class="ph">Fig. 6<br>Your orbit</span></div>
@@ -299,51 +314,51 @@ b{font-weight:500;color:var(--ink)}
       <span class="tick" aria-hidden="true"></span>
       <h2 class="reveal">And what we don't do.</h2>
       <ul class="cells">
-        <li class="cell reveal" style="--i:0"><h3>No ads</h3><p>Not now, not later, not "just a few." <b>Orbit is paid for by the people who use it,</b> which is the only way to keep it that way.</p></li>
-        <li class="cell reveal" style="--i:1"><h3>No algorithm</h3><p>Nothing is ranked, boosted or buried. The feed is chronological, and <b>it ends.</b></p></li>
-        <li class="cell reveal" style="--i:2"><h3>No bots</h3><p>Every account was invited by a person. <b>No sign-up page for strangers to find.</b></p></li>
-        <li class="cell reveal" style="--i:3"><h3>No selling your data</h3><p>We don't have advertisers, so <b>there's no one to sell it to.</b> [LINK TO PRIVACY POLICY]</p></li>
-        <li class="cell reveal" style="--i:4"><h3>No infinite scroll</h3><p>When you've seen what your people posted, you're caught up. <b>Put the phone down.</b></p></li>
-        <li class="cell reveal" style="--i:5"><h3>Native iOS</h3><p>Built with SwiftUI by a studio that uses it every day. <b>Camera, photos, weather, music</b>, the way iPhone does them.</p></li>
+        <li class="cell reveal" style="--i:0"><h3>Limited ads</h3><p>Age range and coarse location if shared, only for free accounts, <b>subscriptions are ad-free!</b></p></li>
+        <li class="cell reveal" style="--i:1"><h3>No algorithm</h3><p>Nothing is ranked, boosted or buried. The feed <b>is chronological.</b></p></li>
+        <li class="cell reveal" style="--i:2"><h3>No bots</h3><p><b>Every account was invited by a person.</b></p></li>
+        <li class="cell reveal" style="--i:2"><h3>No viral content</h3><p>By design. <b>Content stays between you and your people.</b></p></li>
+        <li class="cell reveal" style="--i:3"><h3>No infinite scroll</h3><p>When you've seen what your people posted, you're caught up. <b>Put the phone down.</b></p></li>
+        <li class="cell reveal" style="--i:4"><h3>Native iOS</h3><p>Built with SwiftUI by a studio that uses it every day. <b>Camera, photos, weather, music, podcasts, audiobooks</b>, the way iPhone does them.</p></li>
       </ul>
-    </section>
-
-    <!-- ================= PEOPLE ================= -->
-    <section class="people" id="people">
-      <span class="tick" aria-hidden="true"></span>
-      <h2 class="reveal">From the people already in the beta.</h2>
-      <p class="lede reveal" style="--i:1">Orbit is in a private TestFlight with a few dozen friends and families. [REPLACE THESE THREE WITH REAL QUOTES, WITH PERMISSION.]</p>
-      <div class="quotes">
-        <blockquote class="quote reveal" style="--i:1"><p>[QUOTE. Bold the phrase that matters.]</p><cite>[First name, relation]</cite></blockquote>
-        <blockquote class="quote reveal" style="--i:2"><p>[QUOTE.]</p><cite>[First name, relation]</cite></blockquote>
-        <blockquote class="quote reveal" style="--i:3"><p>[QUOTE.]</p><cite>[First name, relation]</cite></blockquote>
-      </div>
     </section>
 
     <!-- ================= PRICE + CLOSE ================= -->
     <section class="close" id="price">
       <span class="tick" aria-hidden="true"></span>
-      <div class="reveal">
-        <h2>Pay for the app. Not with your attention.</h2>
-        <p>Orbit costs about what a coffee does, once a month. That's the deal that makes everything above possible, and it's the only deal there is.</p>
+      <div class="close-copy reveal">
+        <h2>You can pay for the app, but NOT with your attention.</h2>
+        <p>An ad-free Orbit costs about the same as a coffee drink, once a month, and comes with a growing list of features.</p>
         <div class="badges">
-          <a class="badge" href="mailto:hello@56northstudio.com?subject=Orbit%20beta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2.1 1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg>Join the TestFlight beta</a>
-          <span class="note cap">iPhone · iOS 17 and up</span>
+          <a class="badge" href="mailto:hello@56northstudio.com?subject=Orbit%20beta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.8 1.3 10.3.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM13.9 5c.7-.9 1.2-2.1 1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></svg>Join the TestFlight waitlist</a>
+          <span class="note cap">iPhone only · iOS 17 and up</span>
         </div>
       </div>
-      <div class="block reveal" style="--i:1" aria-label="Pricing">
-        <span>Trial</span><span class="big">[7 days]</span>
-        <span>Monthly</span><span class="big">[$3]</span>
-        <span>Yearly</span><span class="big">[$29]</span>
-        <span>Ads</span><span class="big">None</span>
-        <span>Status</span><span>Private beta on TestFlight</span>
+      <div class="block block--free reveal" style="--i:1" role="group" aria-label="Free plan">
+        <span>Plan</span><span class="big">Free</span>
+        <span>Price</span><span class="big">$0</span>
+        <span>Ads</span><span class="big">[Limited]</span>
+      </div>
+      <div class="plans reveal" style="--i:2">
+        <div class="block block--paid" role="group" aria-label="Orbit+ plan">
+          <span class="k">Plan</span><span class="big">Orbit+</span>
+          <span class="k">Trial</span><span class="big">7 days</span>
+          <span class="k">Monthly</span><span class="big">$3</span>
+          <span class="k">Yearly</span><span class="big">$29</span>
+          <span class="k">Ads</span><span class="big">None</span>
+          <span class="fk">Addl features</span>
+          <span class="big fv" style="--r:1">CarPlay app</span>
+          <span class="big fv" style="--r:2">Higher quality, longer videos</span>
+          <span class="big fv" style="--r:3">Add to Apple Music playlist</span>
+          <span class="big fv" style="--r:4">Daily news [coming soon]</span>
+          <span class="big fv" style="--r:5">Full podcast downloads</span>
+        </div>
+      </div>
+      <div class="back">
+        <span class="tick" aria-hidden="true"></span>
+        <a href="#top"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to top</a>
       </div>
     </section>
-
-    <div class="back">
-      <span class="tick" aria-hidden="true"></span>
-      <a href="/"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3L2 8l5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to the line</a>
-    </div>
   </section>
 </main>
 
