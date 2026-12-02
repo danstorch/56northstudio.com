@@ -66,8 +66,10 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 /* ================= THE LINE ================= */
 .line{
   position:relative;
-  --y:clamp(8rem,5rem + 8vw,12rem);      /* the parallel's height inside this block */
   --size:clamp(6rem,3.5rem + 7.5vw,9.5rem);
+  --size-mid:clamp(7rem,4rem + 9.5vw,12rem);   /* Orbit, the larger middle icon */
+  /* the parallel's height inside this block: always low enough for the tallest icon, its stem and a little air */
+  --y:calc(var(--size-mid) + 2.5rem + 1rem);
   margin-top:clamp(3rem,2rem + 5vw,7rem);
   padding:0 var(--pad);
 }
@@ -79,9 +81,10 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .stations{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;max-width:84rem;margin:0 auto}
 .station{
   position:relative;display:flex;flex-direction:column;align-items:center;
-  padding-top:calc(var(--y) - var(--size) - 2.5rem + 7px);
+  /* icon + stem + marker end with the marker centred on the line */
+  padding-top:calc(var(--y) - var(--size) - 2.5rem + 2px);
 }
-.station--mid{--size:clamp(7rem,4rem + 9.5vw,12rem)}
+.station--mid{--size:var(--size-mid)}
 /* the PNGs carry their own squircle and transparent corners, so no clipping here */
 .icon{position:relative;display:block;width:var(--size);aspect-ratio:1;filter:drop-shadow(0 28px 36px rgba(17,17,17,.28));transition:transform .8s var(--ease),filter .8s var(--ease)}
 .icon:hover{transform:translateY(-10px);filter:drop-shadow(0 44px 48px rgba(17,17,17,.3))}
