@@ -77,6 +77,9 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .line::after{content:"";position:absolute;left:0;right:0;top:calc(var(--y) - 8px);height:18px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 120px)}
 .lat{position:absolute;top:calc(var(--y) - 2.4rem);color:var(--ink-2)}
 .lat--l{left:var(--pad)}.lat--r{right:var(--pad)}
+/* the end labels step out of the way while the stations are being magnified */
+.lat{transition:filter .3s}
+.line.is-mag .lat{filter:opacity(0)}
 @media (max-width:74.99em){.lat{display:none}}
 
 .stations{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;max-width:84rem;margin:0 auto}
@@ -84,6 +87,8 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
   position:relative;display:flex;flex-direction:column;align-items:center;
   /* icon + stem + marker end with the marker centred on the line */
   padding-top:calc(var(--y) - var(--size) - 2.5rem + 2px);
+  /* desktop magnification (script at the end of the page) grows each station out from its marker on the line */
+  transform-origin:50% calc(var(--y) + 1px);
 }
 /* the PNGs carry their own squircle and transparent corners, so no clipping here */
 .icon{position:relative;display:block;width:var(--size);aspect-ratio:1;filter:drop-shadow(0 28px 36px rgba(17,17,17,.28));transition:transform .8s var(--ease),filter .8s var(--ease)}
@@ -287,6 +292,77 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
     img.addEventListener('error',fail);
     if(img.complete&&img.naturalWidth===0)fail();
   });
+})();
+
+/* Dock-style magnification, desktop only: as the pointer moves along the line, the station under it grows
+   (icon and text together, out from its marker), its neighbours grow a little, and the rest slide aside
+   to make room. Off for touch, for the stacked layout and for reduced motion. */
+(function(){
+  'use strict';
+  var line=document.querySelector('.line');
+  if(!line||!window.matchMedia||!window.requestAnimationFrame)return;
+  var row=line.querySelector('.stations');
+  var stations=Array.prototype.slice.call(line.querySelectorAll('.station'));
+  if(!row||stations.length<2)return;
+  var desktop=window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:64.0625em)');
+  var calm=window.matchMedia('(prefers-reduced-motion:reduce)');
+  var MAX=.26;      /* extra size of the station under the pointer */
+  var REACH=1.75;   /* how far the effect carries, in stations */
+  var SPREAD=.6;     /* how much room the others make: 1 is a full dock */
+  var centers=[],pitch=0,pointer=null,frame=0,last=0;
+  var now=stations.map(function(){return{s:1,x:0};});
+
+  function measure(){
+    centers=stations.map(function(el){return el.offsetLeft+el.offsetWidth/2;});
+    pitch=centers[1]-centers[0];
+  }
+  function targets(){
+    var n=stations.length,out=[],i;
+    if(pointer===null||pitch<=0){for(i=0;i<n;i++)out.push({s:1,x:0});return out;}
+    var size=[],left=[],total=0;
+    for(i=0;i<n;i++){
+      var d=Math.abs(pointer-centers[i])/(pitch*REACH);
+      var k=d<1?Math.pow(Math.cos(d*Math.PI/2),2):0;
+      size.push(1+MAX*k);
+      left.push(total);
+      total+=pitch*(1+SPREAD*MAX*k);
+    }
+    /* keep the spot under the pointer under the pointer, as the Dock does */
+    var edge=centers[0]-pitch/2;
+    var u=Math.min(Math.max((pointer-edge)/pitch,0),n-.0001);
+    var cell=Math.floor(u),width=pitch*(1+SPREAD*(size[cell]-1));
+    var shift=(u*pitch)-(left[cell]+(u-cell)*width);
+    for(i=0;i<n;i++){
+      var w=pitch*(1+SPREAD*(size[i]-1));
+      out.push({s:size[i],x:left[i]+w/2+shift-(centers[i]-edge)});
+    }
+    return out;
+  }
+  function tick(t){
+    var goal=targets(),ease=1-Math.exp(-Math.min(t-last,50)/70),moving=false;
+    last=t;
+    stations.forEach(function(el,i){
+      var c=now[i],g=goal[i];
+      c.s+=(g.s-c.s)*ease;c.x+=(g.x-c.x)*ease;
+      if(Math.abs(g.s-c.s)<.0005&&Math.abs(g.x-c.x)<.05){c.s=g.s;c.x=g.x;}else moving=true;
+      if(c.s===1&&c.x===0){el.style.transform='';el.style.zIndex='';}
+      else{el.style.transform='translateX('+c.x.toFixed(2)+'px) scale('+c.s.toFixed(4)+')';el.style.zIndex=String(Math.round(c.s*100));}
+    });
+    frame=moving?window.requestAnimationFrame(tick):0;
+  }
+  function run(){if(!frame){last=window.performance.now();frame=window.requestAnimationFrame(tick);}}
+  function on(){return desktop.matches&&!calm.matches;}
+  function move(e){
+    if(!on()||(e.pointerType&&e.pointerType!=='mouse')){leave();return;}
+    if(!pitch)measure();
+    pointer=e.clientX-row.getBoundingClientRect().left;
+    line.classList.add('is-mag');
+    run();
+  }
+  function leave(){pointer=null;line.classList.remove('is-mag');run();}
+  line.addEventListener('pointermove',move);
+  line.addEventListener('pointerleave',leave);
+  window.addEventListener('resize',function(){pitch=0;leave();});
 })();
 </script>
 </body>
