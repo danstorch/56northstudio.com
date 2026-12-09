@@ -67,7 +67,7 @@ b{font-weight:500;color:var(--ink)}
 @media (min-width:60em){.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4rem}}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding-bottom:clamp(3rem,2rem + 4vw,6rem)}
 .appmark{display:flex;align-items:center;gap:1rem}
-.appmark img{width:4.5rem;height:4.5rem;filter:drop-shadow(0 14px 20px rgba(17,17,17,.25))}
+.appmark img{width:4.5rem;height:4.5rem;border-radius:22.5%;box-shadow:0 14px 20px -4px rgba(17,17,17,.25)} /* box-shadow, not drop-shadow: see the note on the home page */
 .appmark span{display:flex;flex-direction:column;gap:.2rem}
 .appmark .meta{color:var(--ink-2)}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.75rem,1.5rem + 6vw,6.5rem);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
@@ -275,7 +275,7 @@ b{font-weight:500;color:var(--ink)}
         <h2>Your stuff—which is the good stuff.</h2>
         <p>A photo. A quick video. Your latest activity, what you're listening to, what you're reading. <b>Personal things you don't share on other platforms.</b></p>
         <ul class="kinds" aria-label="Kinds of post">
-          <li>Photo</li><li>Video, up to 60 s</li>
+          <li>Photo</li><li>Video, up&nbsp;to&nbsp;60&nbsp;s</li>
           <li>Workouts</li><li>Books</li>
           <li>Music</li><li>Podcasts</li>
           <li>Thoughts</li><li>Links</li>

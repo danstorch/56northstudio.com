@@ -76,7 +76,7 @@ b{font-weight:500;color:var(--ink)}
 @media (min-width:60em){.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4rem}}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding-bottom:clamp(3rem,2rem + 4vw,6rem)}
 .appmark{display:flex;align-items:center;gap:1rem}
-.appmark img{width:4.5rem;height:4.5rem;filter:drop-shadow(0 14px 20px rgba(17,17,17,.25))}
+.appmark img{width:4.5rem;height:4.5rem;border-radius:22.5%;box-shadow:0 14px 20px -4px rgba(17,17,17,.25)} /* box-shadow, not drop-shadow: see the note on the home page */
 .appmark span{display:flex;flex-direction:column;gap:.2rem}
 .appmark .meta{color:var(--ink-2)}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.75rem,1.5rem + 6vw,6.5rem);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
@@ -108,8 +108,7 @@ b{font-weight:500;color:var(--ink)}
 .device{
   position:relative;width:clamp(14rem,10rem + 14vw,19rem);max-width:100%;
   padding:3.4%;background:#0d0d0e;border-radius:15% / 7.2%;
-  box-shadow:inset 0 0 0 1.5px #3a3a3e,inset 0 0 0 4px #0d0d0e,inset 0 0 0 5px #2a2a2e;
-  filter:drop-shadow(0 40px 50px rgba(17,17,17,.35));
+  box-shadow:inset 0 0 0 1.5px #3a3a3e,inset 0 0 0 4px #0d0d0e,inset 0 0 0 5px #2a2a2e,0 40px 50px -10px rgba(17,17,17,.35);
 }
 .screen{position:relative;aspect-ratio:1206/2622;border-radius:12.4% / 5.8%;overflow:hidden;background:var(--b-bg);container-type:inline-size}
 .island{position:absolute;z-index:9;top:2.9cqw;left:50%;transform:translateX(-50%);width:31cqw;height:9.4cqw;border-radius:99px;background:#000}
