@@ -4,49 +4,325 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fin's Adventure — A race across space and time</title>
-<meta name="description" content="Fin's Adventure. A race across space and time. A mobile game from 56North Studio, coming spring 2027.">
+<meta name="description" content="Fin's Adventure. A race across space and time. A mobile game from 56North Studio, coming spring 2027. Meet Fin, Soraya, Hero and the Scarred Man and learn more about the game.">
 <meta name="theme-color" content="#050708">
 <meta property="og:title" content="Fin's Adventure — A race across space and time">
 <meta property="og:description" content="A mobile game. Coming spring 2027.">
 <meta property="og:image" content="https://56northstudio.com/fin/poster-1600.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <style>
-/* Placeholder: the key art poster is the whole page. Ground matches the poster's dark edges. */
+/* Fin's Adventure. This page wears the game's own look (the Farhope theme in the Fin's Adventure design
+   system), not the 56North paper: soot and coal greys, bone text, and one bright color, the phosphor green
+   of Farhope's screens. Press Start 2P for words that belong to the game, IBM Plex Mono for everything else. */
+:root{
+  --edge:#050708;            /* the poster's own dark edge */
+  --soot:#0E0D10;
+  --coal:#1A181D;
+  --smoke:#2A272C;
+  --dust:#8A7F7A;
+  --bone:#B9ADA3;
+  --oxide:#B5693B;
+  --phosphor:#6BFFD8;
+  --pixel:"Press Start 2P",ui-monospace,monospace;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(1.25rem,.75rem + 2.5vw,3rem);
+  --bar:3.5rem;
+}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#050708}
-body{
-  min-height:100vh;min-height:100dvh;
-  display:grid;place-items:center;
-  padding:clamp(0px,2vh,1.5rem) 0;
-  background:radial-gradient(70% 60% at 50% 40%,#0e1b1c 0%,#050708 70%);
-}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-img{
-  display:block;
-  width:auto;height:auto;
-  max-width:100vw;
-  max-height:calc(100dvh - 2 * clamp(0px,2vh,1.5rem));
-  aspect-ratio:2/3;
-  box-shadow:0 40px 80px rgba(0,0,0,.55);
-}
-@media (max-aspect-ratio:2/3){ /* tall phones: full width, scroll if it runs long */
-  body{padding:0}
-  img{width:100vw;max-height:none;box-shadow:none}
+html{-webkit-text-size-adjust:100%;background:var(--soot)}
+html,body{overflow-x:clip;max-width:100%}
+body{margin:0;background:var(--soot);color:var(--bone);font-family:var(--mono);font-size:.9375rem;line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--oxide)}
+:focus-visible{outline:2px solid var(--phosphor);outline-offset:4px}
+::selection{background:var(--phosphor);color:var(--soot)}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:var(--bar);padding:0 var(--pad);background:var(--edge);font-size:.8125rem;color:var(--dust)}
+.bar a{color:var(--bone);font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bar a:hover{color:var(--oxide)}
+
+/* ---------- hero: the poster, with the overview beside it on wide screens ---------- */
+.hero{background:radial-gradient(70% 60% at 50% 35%,#0e1b1c 0%,var(--edge) 70%);padding-bottom:clamp(3rem,2rem + 4vw,5rem)}
+.poster{width:100%;max-width:36rem;margin-inline:auto;aspect-ratio:2/3}
+.intro{padding:clamp(2.5rem,2rem + 3vw,4rem) var(--pad) 0;max-width:calc(36rem + 2 * var(--pad));margin-inline:auto}
+.intro p{max-width:34rem}
+.intro p + p{margin-top:1.1rem}
+.intro .lead{font-size:1.125rem;line-height:1.6;color:#d6cbc1}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem 1.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--smoke);max-width:34rem;font-size:.8125rem}
+.facts dt{color:var(--dust)}
+@media (min-width:60em) and (min-height:34em){
+  .hero{display:grid;grid-template-columns:auto minmax(0,34rem);justify-content:center;align-items:center;gap:clamp(2.5rem,1rem + 5vw,6rem);min-height:calc(100vh - var(--bar));min-height:calc(100dvh - var(--bar));padding:1.5rem var(--pad) 2.5rem}
+  .poster{width:auto;max-width:none;margin:0;height:min(calc(100dvh - var(--bar) - 4rem),60rem);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+  .intro{padding:0;margin:0;max-width:none}
 }
 @media (prefers-reduced-motion:no-preference){
-  img{animation:in 1.2s cubic-bezier(.16,1,.3,1) both}
+  .poster{animation:in 1.2s cubic-bezier(.16,1,.3,1) both}
   @keyframes in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 }
+
+/* ---------- sections ---------- */
+.section{padding-block:clamp(4rem,3rem + 5vw,7.5rem)}
+.hero + .section{border-top:1px solid var(--smoke)}
+.section + .section{border-top:1px solid var(--smoke)}
+/* headings are words on a screen: phosphor, cut by scanlines like the title on the poster */
+.section h2{font-family:var(--pixel);font-weight:400;font-size:1rem;line-height:1.5;text-transform:uppercase;color:var(--phosphor);margin-bottom:clamp(1.75rem,1.25rem + 2vw,3rem)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .section h2{background:repeating-linear-gradient(to bottom,var(--phosphor) 0 2px,rgba(107,255,216,.45) 2px 3px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
+@media (min-width:48em){.section h2{font-size:1.5rem}}
+.prose p{max-width:38rem}
+.prose p + p{margin-top:1.1rem}
+
+
+/* ---------- the cast ---------- */
+.lineup img{width:100%}
+.lineup figcaption,.sheet figcaption{color:var(--dust);font-size:.75rem;line-height:1.5;margin-top:.75rem}
+.cast{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.5rem,2rem + 2vw,4rem) clamp(2rem,1rem + 4vw,5rem);margin-top:clamp(3rem,2rem + 4vw,5rem)}
+@media (min-width:60em){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.who{display:grid;grid-template-columns:clamp(6.5rem,4rem + 10vw,11rem) minmax(0,1fr);grid-template-areas:"pic head" "body body";gap:1.1rem 1.25rem;align-items:end}
+.who img{grid-area:pic;width:100%;aspect-ratio:384/456}
+.who header{grid-area:head}
+.who > p{grid-area:body;max-width:34rem}
+.who h3{font-family:var(--pixel);font-weight:400;font-size:.875rem;line-height:1.6;text-transform:uppercase;color:var(--bone)}
+.who dl{display:flex;flex-wrap:wrap;gap:.15rem 1.25rem;margin-top:.6rem;font-size:.8125rem}
+.who dl div{display:flex;gap:.5rem}
+.who dt{color:var(--dust)}
+@media (min-width:34em){
+  .who{grid-template-areas:"pic head" "pic body";grid-template-rows:auto 1fr;align-items:start;gap:.9rem 1.5rem}
+  .who h3{font-size:1rem}
+}
+
+/* ---------- building the cast: text beside a character sheet ---------- */
+.build{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.5rem,2rem + 2vw,4rem)}
+/* wide screens: the text on the left, the character sheet beside it on the right */
+@media (min-width:60em){
+  .build{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(3rem,2rem + 4vw,5.5rem);align-items:start}
+  .build h2{grid-column:1 / -1}
+}
+@media (min-width:60em) and (min-height:46em){
+  .sheet-box{position:sticky;top:1.5rem}      /* stays in view while the text beside it is read */
+}
+.build h2{margin-bottom:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tabs[hidden]{display:none}
+.tabs button{appearance:none;font:inherit;font-size:.8125rem;color:var(--bone);background:transparent;border:1px solid var(--smoke);padding:0 .9rem;min-height:44px;cursor:pointer}
+.tabs button:hover{border-color:var(--dust)}
+.tabs button[aria-selected="true"]{background:#0F3B35;border-color:#1F6B5E;color:var(--phosphor)}
+.sheet{display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,15rem);gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:.5rem;scrollbar-color:var(--smoke) transparent}
+.sheet figure{scroll-snap-align:start}
+.sheet img{width:100%;aspect-ratio:384/456;background:var(--coal)}
+.sheet figcaption{margin-top:.5rem}
+.sheets > .sheet + .sheet{margin-top:2rem}      /* without script every sheet shows, one under another */
+.sheets.is-tabbed > .sheet[hidden]{display:none}
+.sheets.is-tabbed > .sheet + .sheet{margin-top:0}
+@media (min-width:60em){
+  /* three full-figure views across the top, the two that matter most larger underneath */
+  .sheet{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;padding-bottom:0;row-gap:1.25rem}
+  .sheet figure{grid-column:span 2}
+  .sheet figure:nth-child(n+4){grid-column:span 3}
+}
+
+/* ---------- the engine ---------- */
+.engine{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2rem,1.5rem + 2vw,4rem)}
+@media (min-width:60em){.engine{grid-template-columns:minmax(0,38rem) minmax(0,1fr);align-items:start}}
+.engine .facts{margin-top:0;padding-top:0;border-top:0;max-width:none}
+@media (max-width:59.99em){.engine .facts{padding-top:1.5rem;border-top:1px solid var(--smoke)}}
+
+/* ---------- foot ---------- */
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;padding:2rem var(--pad);border-top:1px solid var(--smoke);color:var(--dust);font-size:.75rem}
+.foot a{color:var(--bone)}
 </style>
 </head>
 <body>
+
+<header class="bar">
+  <a href="/">56North Studio</a>
+  <span>Station 04 · iOS</span>
+</header>
+
 <main>
-  <h1>Fin's Adventure</h1>
-  <img src="poster-1600.jpg"
-       srcset="poster-1600.jpg 1600w, poster-2400.jpg 2400w"
-       sizes="(max-aspect-ratio:2/3) 100vw, 66.7vh"
-       width="1600" height="2400"
-       alt="Fin's Adventure key art: Fin and his crew run through a rainy voxel town as a giant figure in a hat reaches down. A race across space and time. A mobile game. Coming spring 2027."
-       decoding="async" fetchpriority="high">
+  <section class="hero" aria-labelledby="h1">
+    <h1 class="hide" id="h1">Fin's Adventure</h1>
+    <img class="poster" src="poster-1600.jpg"
+         srcset="poster-1600.jpg 1600w, poster-2400.jpg 2400w"
+         sizes="(min-width:60em) and (min-height:34em) 60vh, (min-width:36em) 36rem, 100vw"
+         width="1600" height="2400"
+         alt="Fin's Adventure key art: Fin and his crew run through a rainy voxel town as a giant figure in a hat reaches down. A race across space and time. A mobile game. Coming spring 2027."
+         decoding="async" fetchpriority="high">
+    <div class="intro">
+      <p class="lead">Orphaned at a young age and raised by his maternal grandparents,<p>Fin has never left Farhope—a mining colony on the edge of nowhere. Every day blends into the next until one day he crosses paths a mysterious girl. Before he knows what's happening he is running for his life, evading capture, and embarking on the adventure of a lifetime.</p>
+      <dl class="facts">
+        <dt>Release</dt><dd>Spring 2027</dd>
+        <dt>Platform</dt><dd>Mobile</dd>
+        <dt>Engine</dt><dd>Unity 6</dd>
+        <dt>Studio</dt><dd><a href="/">56North Studio</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cast">
+    <div class="wrap">
+      <h2 id="cast">The main cast</h2>
+      <figure class="lineup">
+        <img src="cast/lineup-900.jpg" srcset="cast/lineup-900.jpg 900w, cast/lineup-1800.jpg 1800w" sizes="(min-width:72rem) 66rem, 100vw" width="1800" height="750" loading="lazy" decoding="async"
+             alt="The four main characters standing in a row: Hero the dog, Fin, Soraya and the much larger Scarred Man.">
+        <figcaption>Character reveal: Hero, Fin, Soraya and the Scarred Man.</figcaption>
+      </figure>
+
+      <div class="cast">
+        <article class="who">
+          <img src="cast/fin-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Fin: swept light-brown hair, a rust jacket and a satchel strap across his chest.">
+          <header>
+            <h3>Fin</h3>
+          </header>
+          <p>Raised by his maternal grandparents in Farhope, Fin is known to everyone as humble, loyal, and trustworthy. He carries a cross-body satchel, which holds items he collects and will need to complete his adventure.</p>
+        </article>
+
+        <article class="who">
+          <img src="cast/soraya-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Soraya: dark hair in two long braids, a slate-grey coat and an ochre scarf.">
+          <header>
+            <h3>Soraya</h3>
+          </header>
+          <p>Aya for short. A mysterious past, she came to Farhope to disappear, but the people she escaped find her anyway. Aya is strong-willed, capable, and fiercely loyal to her friends.</p>
+        </article>
+
+        <article class="who">
+          <img src="cast/hero-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Hero: a chocolate and tan kelpie with tall ears, amber eyes and a red collar.">
+          <header>
+            <h3>Hero</h3>
+          </header>
+          <p>A brown-and-tan kelpie, Hero is quicker off the mark than anyone on two legs. Fin meets him along the way, and together they try to keep each other alive.</p>
+        </article>
+
+        <article class="who">
+          <img src="cast/scarred-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="The Scarred Man: cropped hair, a short beard and a pale scar running through his right eye.">
+          <header>
+            <h3>The Scarred Man</h3>
+          </header>
+          <p>The biggest, fastest and strongest of the men sent after Fin, with a scar through his right eye. He is never far behind. There is more to him than meets the *ahem* eye...</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="build">
+    <div class="wrap build">
+      <h2 id="build">Building the cast</h2>
+      <div class="prose">
+        <p>Each character starts as a sheet: front, side, back, close up, and lit by a screen. The last view is most important, because the glow of Farhope's billboards is the light they are seen in for most of the first level.</p>
+        <p>They are chunky, low-poly 3D models, built to appear with each other at a relative scale.</p>
+        <p>Weight is part of the design. Everyone falls at the same rate, so weight affects how far each one jumps, how fast they start, stop and turn, and how hard they land. It is how Fin, at 130 lb, gets away from a man of 195lbs. He can't outrun him, but he can out-maneuver him.</p>
+        <p>Years of making Farhope his playground, Fin moves like a free runner. He vaults low obstacles, saves his jumps for gaps, and rolls out of a running leap.</p>
+        <p>The look is not fixed either. Fin's Adventure is a coming-of-age story, and the way it is drawn changes as he does.</p>
+      </div>
+
+      <div class="sheet-box">
+        <div class="tabs" role="tablist" aria-label="Character sheets" hidden>
+          <button type="button" role="tab" id="tab-fin" aria-controls="sheet-fin" aria-selected="true">Fin</button>
+          <button type="button" role="tab" id="tab-soraya" aria-controls="sheet-soraya" aria-selected="false" tabindex="-1">Soraya</button>
+          <button type="button" role="tab" id="tab-hero" aria-controls="sheet-hero" aria-selected="false" tabindex="-1">Hero</button>
+          <button type="button" role="tab" id="tab-scarred" aria-controls="sheet-scarred" aria-selected="false" tabindex="-1">The Scarred Man</button>
+        </div>
+        <div class="sheets">
+          <div class="sheet" id="sheet-fin" role="tabpanel" aria-labelledby="tab-fin" tabindex="0">
+            <figure><img src="cast/fin-front.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Fin from the front."><figcaption>Front</figcaption></figure>
+            <figure><img src="cast/fin-side.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Fin from the side."><figcaption>Side</figcaption></figure>
+            <figure><img src="cast/fin-back.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Fin from behind, showing the patch sewn on the back of his jacket."><figcaption>Back</figcaption></figure>
+            <figure><img src="cast/fin-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Fin's face, close up."><figcaption>Close</figcaption></figure>
+            <figure><img src="cast/fin-screen.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Fin standing in the dark, lit green by a screen above him."><figcaption>Lit by a screen</figcaption></figure>
+          </div>
+          <div class="sheet" id="sheet-soraya" role="tabpanel" aria-labelledby="tab-soraya" tabindex="0">
+            <figure><img src="cast/soraya-front.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Soraya from the front."><figcaption>Front</figcaption></figure>
+            <figure><img src="cast/soraya-side.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Soraya from the side."><figcaption>Side</figcaption></figure>
+            <figure><img src="cast/soraya-back.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Soraya from behind."><figcaption>Back</figcaption></figure>
+            <figure><img src="cast/soraya-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Soraya's face, close up."><figcaption>Close</figcaption></figure>
+            <figure><img src="cast/soraya-screen.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Soraya standing in the dark, lit green by a screen above her."><figcaption>Lit by a screen</figcaption></figure>
+          </div>
+          <div class="sheet" id="sheet-hero" role="tabpanel" aria-labelledby="tab-hero" tabindex="0">
+            <figure><img src="cast/hero-front.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Hero from the front."><figcaption>Front</figcaption></figure>
+            <figure><img src="cast/hero-side.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Hero from the side."><figcaption>Side</figcaption></figure>
+            <figure><img src="cast/hero-back.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Hero from behind."><figcaption>Back</figcaption></figure>
+            <figure><img src="cast/hero-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Hero's face, close up."><figcaption>Close</figcaption></figure>
+            <figure><img src="cast/hero-screen.jpg" width="384" height="456" loading="lazy" decoding="async" alt="Hero standing in the dark, lit green by a screen above him."><figcaption>Lit by a screen</figcaption></figure>
+          </div>
+          <div class="sheet" id="sheet-scarred" role="tabpanel" aria-labelledby="tab-scarred" tabindex="0">
+            <figure><img src="cast/scarred-front.jpg" width="384" height="456" loading="lazy" decoding="async" alt="The Scarred Man from the front."><figcaption>Front</figcaption></figure>
+            <figure><img src="cast/scarred-side.jpg" width="384" height="456" loading="lazy" decoding="async" alt="The Scarred Man from the side."><figcaption>Side</figcaption></figure>
+            <figure><img src="cast/scarred-back.jpg" width="384" height="456" loading="lazy" decoding="async" alt="The Scarred Man from behind."><figcaption>Back</figcaption></figure>
+            <figure><img src="cast/scarred-close.jpg" width="384" height="456" loading="lazy" decoding="async" alt="The Scarred Man's face, close up."><figcaption>Close</figcaption></figure>
+            <figure><img src="cast/scarred-screen.jpg" width="384" height="456" loading="lazy" decoding="async" alt="The Scarred Man standing in the dark, lit green by a screen above him."><figcaption>Lit by a screen</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="engine">
+    <div class="wrap">
+      <h2 id="engine">The engine</h2>
+      <div class="engine">
+        <div class="prose">
+          <p>Fin's Adventure is built in Unity 6, on the Universal Render Pipeline.</p>
+          <p>The first tests of Farhope's main street were built with Apple's RealityKit. We moved to Unity for the things the town depends on: haze, bounced light and the glow of the screens. It also plays faster and more smoothly.</p>
+          <p>Light does much of the work in the first level. Screens, windows and street lamps pick out the characters and show the way, and the dark between them is where Fin hides.</p>
+          <p>The street and the cast are modeled in Blender and brought into Unity, where some of the lighting is baked ahead of time and the rest is live.</p>
+        </div>
+        <dl class="facts">
+          <dt>Engine</dt><dd>Unity 6</dd>
+          <dt>Rendering</dt><dd>Universal Render Pipeline</dd>
+          <dt>Modeling</dt><dd>Blender</dd>
+          <dt>Speed</dt><dd>~115 frames a second on an iPhone 17 Pro, in the first street test</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="foot">
+  <span>© 2026 <a href="/">56 North Studio, LLC</a> · Boulder, Colorado</span>
+  <span>Station 04 of 06</span>
+</footer>
+
+<script>
+/* Character sheets: one at a time, picked with the tabs. Without script all four simply show. */
+(function(){
+  'use strict';
+  var list=document.querySelector('.tabs'),box=document.querySelector('.sheets');
+  if(!list||!box)return;
+  var tabs=Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  function show(tab,focus){
+    tabs.forEach(function(t){
+      var on=t===tab;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)tab.focus();
+  }
+  list.addEventListener('click',function(e){
+    var t=e.target.closest('[role="tab"]');if(t)show(t,false);
+  });
+  list.addEventListener('keydown',function(e){
+    var i=tabs.indexOf(document.activeElement);if(i<0)return;
+    var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+    if(n<0&&e.key!=='ArrowLeft')return;
+    e.preventDefault();
+    show(tabs[(n+tabs.length)%tabs.length],true);
+  });
+  box.classList.add('is-tabbed');
+  list.hidden=false;
+  show(tabs[0],false);
+})();
+</script>
 </body>
 </html>
