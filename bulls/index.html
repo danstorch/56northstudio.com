@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boulder Bulls — 43 teams. One app.</title>
+<meta name="description" content="Practice, game and tournament schedules for Boulder Bulls families, with Live Activities on game days and push notifications on changes. Made by 56North Studio in Boulder, Colorado.">
+<meta name="theme-color" content="#F3F1EA">
+<meta property="og:title" content="Boulder Bulls — 43 teams. One app.">
+<meta property="og:description" content="Schedules, game days and changes for Boulder Bulls families.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&family=JetBrains+Mono:wght@400;500&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F3F1EA;
+  --paper-2:#FFFFFF;
+  --ink:#111111;
+  --ink-2:#6B6B66;
+  --rule:rgba(17,17,17,.08);
+  --accent:#C8461E;
+  --app:#FDC83A;            /* Bulls gold, from the logo */
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.25rem,.75rem + 2.5vw,3rem);
+  --rail:calc(var(--pad) + .4rem);
+
+  /* the app's own system (dark), used only inside the drawn phones */
+  --b-bg:#0B0B0C; --b-surface:#17181A; --b-line:#2E3035; --b-ink:#F5F4EF; --b-mute:#A3A6AD;
+  --b-gold:#FDC83A; --b-on-gold:#0F0F11; --b-alert:#FF8A5C; --b-changed:#8A55B5;
+  --b-blue:#4C8DF6; --b-green:#3FAE6A;
+  --b-display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --b-read:"Sofia Sans",ui-sans-serif,system-ui,sans-serif;
+  --b-label:"DM Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper);scroll-behavior:smooth}
+html,body{overflow-x:clip;max-width:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:.9375rem;line-height:1.65;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 119px,var(--rule) 119px 120px),
+    repeating-linear-gradient(90deg,transparent 0 119px,var(--rule) 119px 120px);
+}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--ink);color:var(--paper)}
+.cap{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:100%;max-width:80rem;margin-inline:auto;padding-inline:var(--pad)}
+b{font-weight:500;color:var(--ink)}
+
+/* ================= HEADER ================= */
+.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.5rem}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}
+.brand:hover{color:var(--accent)}
+.readout{display:none;gap:1.5rem;color:var(--ink-2)}
+@media (min-width:56em){.readout{display:flex}}
+.nav{display:none;gap:1.5rem;font-size:.8125rem}
+.nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;text-decoration-color:transparent;transition:text-decoration-color .3s,color .3s}
+.nav a:hover{color:var(--accent);text-decoration-color:currentColor}
+@media (min-width:48em){.nav{display:flex}}
+
+/* ================= HERO ================= */
+.hero{position:relative;padding:clamp(2rem,1rem + 3vw,4rem) 0 0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;align-items:center}
+@media (min-width:60em){.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4rem}}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding-bottom:clamp(3rem,2rem + 4vw,6rem)}
+.appmark{display:flex;align-items:center;gap:1rem}
+.appmark img{width:4.5rem;height:4.5rem;filter:drop-shadow(0 14px 20px rgba(17,17,17,.25))}
+.appmark span{display:flex;flex-direction:column;gap:.2rem}
+.appmark .meta{color:var(--ink-2)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.75rem,1.5rem + 6vw,6.5rem);line-height:.92;letter-spacing:-.045em;max-width:12ch;text-wrap:balance}
+.hero .lede{max-width:46ch;line-height:1.7}
+.badges{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
+.badge{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.25rem;background:var(--ink);color:var(--paper);font-weight:500;font-size:.875rem;transition:background .3s,transform .7s var(--ease)}
+.badge:hover{background:var(--accent);transform:translateY(-2px)}
+.badge svg{width:1.1em;height:1.1em}
+.badge--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.badge--ghost:hover{background:var(--ink);color:var(--paper)}
+.badges .note{color:var(--ink-2);font-size:.75rem}
+
+/* the hero figure: one phone, three families */
+.hero-shot{display:flex;flex-direction:column;align-items:center;gap:1.5rem;margin-bottom:clamp(3rem,2rem + 4vw,6rem)}
+.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--paper);width:min(100%,22rem)}
+.switch button{appearance:none;border:0;background:transparent;cursor:pointer;min-height:48px;padding:.4rem .5rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;transition:background .3s,color .3s}
+.switch button+button{border-left:1px solid var(--ink)}
+.switch button b{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-transform:none;line-height:1;color:inherit}
+.switch button:hover{color:var(--accent)}
+.switch button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.switch-cap{max-width:22rem;text-align:center;color:var(--ink-2);font-size:.8125rem;line-height:1.55;min-height:3.2em}
+.switch-cap b{color:var(--ink)}
+.progress{width:min(100%,22rem);height:2px;background:var(--rule);margin-top:-1.5rem;overflow:hidden}
+.progress i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+
+/* ================= DRAWN PHONES =================
+   No Bulls screenshots exist yet, so the screens are drawn in HTML with the app's own colors and type.
+   Sizes are in iPhone points: 1u = the screen's width / 390. */
+.device{
+  position:relative;width:clamp(14rem,10rem + 14vw,19rem);max-width:100%;
+  padding:3.4%;background:#0d0d0e;border-radius:15% / 7.2%;
+  box-shadow:inset 0 0 0 1.5px #3a3a3e,inset 0 0 0 4px #0d0d0e,inset 0 0 0 5px #2a2a2e;
+  filter:drop-shadow(0 40px 50px rgba(17,17,17,.35));
+}
+.screen{position:relative;aspect-ratio:1206/2622;border-radius:12.4% / 5.8%;overflow:hidden;background:var(--b-bg);container-type:inline-size}
+.island{position:absolute;z-index:9;top:2.9cqw;left:50%;transform:translateX(-50%);width:31cqw;height:9.4cqw;border-radius:99px;background:#000}
+.scr{--u:calc(100cqw / 390);position:absolute;inset:0;color:var(--b-ink);font-family:var(--b-read);font-size:calc(var(--u)*15);line-height:1.25;overflow:hidden}
+.scr *{margin:0}
+.sb{position:absolute;top:calc(var(--u)*17);left:calc(var(--u)*38);right:calc(var(--u)*30);display:flex;justify-content:space-between;align-items:center;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-weight:600;font-size:calc(var(--u)*16);letter-spacing:-.01em}
+.sb i{display:flex;gap:calc(var(--u)*5);align-items:center}
+.sb i::before{content:"";width:calc(var(--u)*17);height:calc(var(--u)*11);background:linear-gradient(90deg,currentColor 0 18%,transparent 18% 27%,currentColor 27% 45%,transparent 45% 54%,currentColor 54% 72%,transparent 72% 81%,currentColor 81%);clip-path:polygon(0 100%,0 75%,18% 75%,18% 100%,27% 100%,27% 50%,45% 50%,45% 100%,54% 100%,54% 25%,72% 25%,72% 100%,81% 100%,81% 0,100% 0,100% 100%)}
+.sb i::after{content:"";width:calc(var(--u)*25);height:calc(var(--u)*12);border-radius:calc(var(--u)*3.5);background:currentColor;box-shadow:calc(var(--u)*2) 0 0 calc(var(--u)*-0.5) transparent}
+.body{position:absolute;top:calc(var(--u)*58);left:calc(var(--u)*20);right:calc(var(--u)*20);bottom:calc(var(--u)*82)}
+.fade{position:absolute;left:0;right:0;bottom:calc(var(--u)*82);height:calc(var(--u)*60);background:linear-gradient(transparent,var(--b-bg));pointer-events:none}
+/* the overview sits above the teams and has no tab bar: the list runs to the bottom */
+.notabs .body{bottom:0}
+.fade--full{bottom:0;height:calc(var(--u)*90)}
+
+.bhead{display:flex;justify-content:space-between;align-items:center;height:calc(var(--u)*34)}
+.wm{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*32);line-height:1;letter-spacing:.005em}
+.lbl{font-family:var(--b-label);font-weight:500;font-size:calc(var(--u)*10.5);letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.mute{color:var(--b-mute)}
+.gold{color:var(--b-gold)}
+.menu::after{content:" ▾"}
+.title{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*58);line-height:.86;text-transform:uppercase;margin-top:calc(var(--u)*14)!important}
+
+/* tab bar: words, no icons */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*82);border-top:1px solid var(--b-line);display:grid;grid-template-columns:repeat(4,1fr);padding:0 calc(var(--u)*10);background:var(--b-bg)}
+.tabs span{position:relative;display:flex;justify-content:center;padding-top:calc(var(--u)*16);font-family:var(--b-label);font-size:calc(var(--u)*10.5);letter-spacing:.08em;color:var(--b-mute)}
+.tabs span.on{color:var(--b-ink)}
+.tabs span.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:calc(var(--u)*3);background:var(--b-gold)}
+.home-ind{position:absolute;bottom:calc(var(--u)*8);left:50%;transform:translateX(-50%);width:calc(var(--u)*134);height:calc(var(--u)*5);border-radius:9px;background:var(--b-ink);opacity:.9}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;font-family:var(--b-label);font-weight:500;font-size:calc(var(--u)*9);letter-spacing:.08em;text-transform:uppercase;line-height:1;padding:calc(var(--u)*4) calc(var(--u)*6);border-radius:calc(var(--u)*4);white-space:nowrap;border:1px solid var(--b-line);color:var(--b-ink)}
+.tag.g{background:var(--b-gold);border-color:var(--b-gold);color:var(--b-on-gold)}
+.tag.ch{background:var(--b-changed);border-color:var(--b-changed);color:#F5F4EF}
+.tag.off{background:var(--b-alert);border-color:var(--b-alert);color:#0F0F11}
+.tag.t1{background:var(--b-blue);border-color:var(--b-blue);color:#fff}
+.tag.t2{background:var(--b-green);border-color:var(--b-green);color:#fff}
+.tag.t3{background:var(--b-ink);border-color:var(--b-ink);color:var(--b-bg)}
+
+/* --- screen: one team, Now --- */
+.poster{display:flex;align-items:flex-end;gap:calc(var(--u)*6);margin-top:calc(var(--u)*6)!important}
+.poster .t{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*190);line-height:.74;letter-spacing:-.01em}
+.poster .pm{font-family:var(--b-display);font-weight:800;font-size:calc(var(--u)*34);line-height:.8;padding-bottom:calc(var(--u)*2)}
+.place{margin-top:calc(var(--u)*16)!important;font-weight:600;font-size:calc(var(--u)*19)}
+.place+p{font-size:calc(var(--u)*14);color:var(--b-mute);margin-top:calc(var(--u)*2)!important}
+.pills{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*16)!important}
+.pill{background:var(--b-gold);color:var(--b-on-gold);font-weight:700;font-size:calc(var(--u)*13.5);padding:calc(var(--u)*8) calc(var(--u)*14);border-radius:99px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);margin-top:calc(var(--u)*10)!important;border-top:1px solid var(--b-line);border-bottom:1px solid var(--b-line);padding:calc(var(--u)*9) 0}
+.strip span{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*3)}
+.strip em{font-style:normal;font-family:var(--b-label);font-size:calc(var(--u)*9);color:var(--b-mute);letter-spacing:.08em}
+.strip strong{font-family:var(--b-display);font-weight:800;font-size:calc(var(--u)*24);line-height:1}
+.strip i{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%}
+.strip i.d{background:var(--b-ink)}
+.strip i.r{border:1.5px solid var(--b-mute)}
+.strip i.gd{background:var(--b-gold)}
+.strip span.today strong{color:var(--b-gold)}
+.sec{margin-top:calc(var(--u)*22)!important}
+.gamecard{margin-top:calc(var(--u)*8)!important;background:var(--b-gold);color:var(--b-on-gold);border-radius:calc(var(--u)*14);padding:calc(var(--u)*13) calc(var(--u)*14);display:grid;grid-template-columns:auto 1fr auto;gap:calc(var(--u)*14);align-items:center}
+.gamecard .when{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*40);line-height:.82}
+.gamecard .when small{display:block;font-family:var(--b-label);font-weight:500;font-size:calc(var(--u)*9.5);letter-spacing:.08em;line-height:1;margin-bottom:calc(var(--u)*5)}
+.gamecard .vs{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*26);line-height:.9;text-transform:uppercase}
+.gamecard .vs small{display:block;font-family:var(--b-read);font-weight:600;font-size:calc(var(--u)*12.5);text-transform:none;margin-top:calc(var(--u)*3)}
+.gamecard .tag{border-color:var(--b-on-gold);color:var(--b-on-gold)}
+.games{display:flex;gap:calc(var(--u)*6);margin:calc(var(--u)*8) calc(var(--u)*-20) 0 0!important;overflow:hidden}
+.games span{flex:0 0 calc(var(--u)*76);border:1px solid var(--b-line);border-radius:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*8);display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.games em{font-style:normal;font-family:var(--b-label);font-size:calc(var(--u)*8.5);letter-spacing:.08em;color:var(--b-mute)}
+.games strong{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*24);line-height:.9}
+.games small{font-size:calc(var(--u)*11);color:var(--b-mute)}
+.games .w strong{color:var(--b-gold)}
+.games .nx{background:var(--b-gold);border-color:var(--b-gold);color:var(--b-on-gold)}
+.games .nx em,.games .nx small{color:var(--b-on-gold)}
+.poster .t{white-space:nowrap}
+
+/* --- screen: two teams, This week --- */
+.grid2{display:grid;grid-template-columns:calc(var(--u)*40) 1fr 1fr;gap:calc(var(--u)*6);margin-top:calc(var(--u)*16)!important;align-items:stretch}
+.grid2 .hd{display:flex;justify-content:flex-start;padding-bottom:calc(var(--u)*2)}
+.grid2 .day{display:flex;flex-direction:column;justify-content:center;font-family:var(--b-label);font-size:calc(var(--u)*9);letter-spacing:.08em;color:var(--b-mute);line-height:1.1}
+.grid2 .day strong{font-family:var(--b-display);font-weight:800;font-size:calc(var(--u)*22);color:var(--b-ink);letter-spacing:0;line-height:1}
+.grid2 .day.today strong{color:var(--b-gold)}
+.cell{border-radius:calc(var(--u)*10);min-height:calc(var(--u)*40)}
+.cell.p{border:1px solid var(--b-line);padding:calc(var(--u)*7) calc(var(--u)*8);color:var(--b-mute);font-size:calc(var(--u)*11.5);line-height:1.25}
+.cell.p span{display:block;font-size:calc(var(--u)*10.5);opacity:.85}
+.cell.gm{background:var(--b-surface);border:1.5px solid var(--b-gold);padding:calc(var(--u)*8) calc(var(--u)*9)}
+.cell.gm .lbl{font-size:calc(var(--u)*8.5);color:var(--b-gold)}
+.cell.gm strong{display:block;font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*27);line-height:.9;margin-top:calc(var(--u)*4)}
+.cell.gm strong small{font-weight:800;font-size:calc(var(--u)*13)}
+.cell.gm span{display:block;font-size:calc(var(--u)*11.5);font-weight:600;margin-top:calc(var(--u)*2)}
+.cell.e{min-height:calc(var(--u)*40)}
+
+/* --- screen: three or more teams, Next 10 days --- */
+.list{margin-top:calc(var(--u)*12)!important}
+.dayhd{display:flex;justify-content:space-between;border-bottom:1px solid var(--b-line);padding:calc(var(--u)*12) 0 calc(var(--u)*6);font-family:var(--b-label);font-size:calc(var(--u)*10);letter-spacing:.08em;color:var(--b-mute)}
+.dayhd.today{color:var(--b-gold)}
+.row{display:flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*7) 0;font-size:calc(var(--u)*12.5);color:var(--b-mute)}
+.row .tag{min-width:calc(var(--u)*70);justify-content:center}
+.grow{margin:calc(var(--u)*6) 0!important;background:var(--b-surface);border:1.5px solid var(--b-gold);border-radius:calc(var(--u)*12);padding:calc(var(--u)*9) calc(var(--u)*11)}
+.grow .top{display:flex;align-items:center;gap:calc(var(--u)*8)}
+.grow .top .tag{min-width:calc(var(--u)*70);justify-content:center}
+.grow .main{display:flex;align-items:baseline;gap:calc(var(--u)*10);margin-top:calc(var(--u)*6)!important}
+.grow .main strong{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*28);line-height:.9}
+.grow .main span{font-weight:600;font-size:calc(var(--u)*13)}
+.grow .main span em{font-style:normal;color:var(--b-mute);font-weight:400}
+.clash{margin-top:calc(var(--u)*6)!important;color:var(--b-alert);font-size:calc(var(--u)*8.8)}
+
+/* --- screen: Lock Screen on game day --- */
+.lock{background:
+  radial-gradient(120% 70% at 50% 0%,#2a2414 0%,#141310 45%,#0b0b0c 80%)}
+.lock .court{position:absolute;left:-10%;right:-10%;top:28%;opacity:.16}
+.lock .date{position:absolute;top:calc(var(--u)*70);left:0;right:0;text-align:center;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;font-weight:600;font-size:calc(var(--u)*19);color:rgba(245,244,239,.85)}
+.lock .clock{position:absolute;top:calc(var(--u)*90);left:0;right:0;text-align:center;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;font-weight:700;font-size:calc(var(--u)*104);line-height:1;letter-spacing:-.02em;color:rgba(245,244,239,.95)}
+.notif{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);background:rgba(58,56,50,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:calc(var(--u)*22);padding:calc(var(--u)*12) calc(var(--u)*13);display:grid;grid-template-columns:calc(var(--u)*38) 1fr;gap:calc(var(--u)*10);align-items:start;color:#F5F4EF;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;font-size:calc(var(--u)*14);line-height:1.28}
+.notif img{width:calc(var(--u)*38);height:calc(var(--u)*38)}
+.notif b{display:flex;justify-content:space-between;font-weight:600;color:#F5F4EF}
+.notif b small{font-weight:400;color:rgba(245,244,239,.6);font-size:calc(var(--u)*12.5)}
+.lock .notif{top:calc(var(--u)*432)}
+.live{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);top:calc(var(--u)*548);background:var(--b-surface);border-radius:calc(var(--u)*22);padding:calc(var(--u)*13) calc(var(--u)*15)}
+.live .top{display:flex;justify-content:space-between;align-items:center}
+.live .top .wm{font-size:calc(var(--u)*20)}
+.live .r{display:grid;grid-template-columns:calc(var(--u)*104) 1fr;align-items:center;padding:calc(var(--u)*8) 0;border-top:1px solid var(--b-line)}
+.live .r:first-of-type{margin-top:calc(var(--u)*8)!important}
+.live .r strong{font-family:var(--b-display);font-weight:900;font-size:calc(var(--u)*36);line-height:.85}
+.live .r strong small{font-weight:800;font-size:calc(var(--u)*15)}
+.live .r span{font-weight:700;font-size:calc(var(--u)*14);line-height:1.2}
+.live .r span em{display:block;font-style:normal;font-weight:400;color:var(--b-mute);font-size:calc(var(--u)*12.5)}
+.live .clash{margin-top:calc(var(--u)*2)!important}
+.lockbtns{position:absolute;bottom:calc(var(--u)*40);left:calc(var(--u)*46);right:calc(var(--u)*46);display:flex;justify-content:space-between}
+.lockbtns i{width:calc(var(--u)*50);height:calc(var(--u)*50);border-radius:50%;background:rgba(58,56,50,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* --- screen: Schedule with a change arriving --- */
+.chips{display:flex;gap:calc(var(--u)*6);margin-top:calc(var(--u)*14)!important}
+.chip{font-family:var(--b-label);font-size:calc(var(--u)*10);letter-spacing:.08em;padding:calc(var(--u)*7) calc(var(--u)*11);border-radius:99px;border:1px solid var(--b-line)}
+.chip.on{background:var(--b-gold);border-color:var(--b-gold);color:var(--b-on-gold)}
+.month{margin-top:calc(var(--u)*18)!important}
+.srow{display:grid;grid-template-columns:calc(var(--u)*44) 1fr auto;gap:calc(var(--u)*10);align-items:center;padding:calc(var(--u)*11) 0;border-bottom:1px solid var(--b-line)}
+.srow .d{font-family:var(--b-label);font-size:calc(var(--u)*9);letter-spacing:.08em;color:var(--b-mute);line-height:1.1}
+.srow .d strong{display:block;font-family:var(--b-display);font-weight:800;font-size:calc(var(--u)*24);color:var(--b-ink);letter-spacing:0;line-height:1}
+.srow .w strong{display:block;font-weight:700;font-size:calc(var(--u)*15)}
+.srow .w span{display:block;color:var(--b-mute);font-size:calc(var(--u)*12)}
+.srow.x .w strong,.srow.x .w span{text-decoration:line-through;color:var(--b-mute)}
+.srow.hl{background:linear-gradient(90deg,rgba(138,85,181,.22),rgba(138,85,181,0) 85%);margin:0 calc(var(--u)*-20)!important;padding-left:calc(var(--u)*20);padding-right:calc(var(--u)*20)}
+.drop{top:calc(var(--u)*54);z-index:5;box-shadow:0 calc(var(--u)*16) calc(var(--u)*30) rgba(0,0,0,.45)}
+.body--low{top:calc(var(--u)*124)!important}
+
+/* the stacked states in the hero phone */
+.states .scr{opacity:0;transform:translateY(2.5%);transition:opacity .55s var(--ease),transform .7s var(--ease);visibility:hidden}
+.states .scr.on{opacity:1;transform:none;visibility:visible}
+
+/* ================= FEATURES: the rail ================= */
+.rail{position:relative;padding:clamp(4rem,3rem + 4vw,7rem) 0 2rem}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:var(--rail);width:2px;background:var(--ink)}
+.rail::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--rail) - 8px);width:18px;background-image:repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 120px)}
+.feature{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:clamp(5rem,3rem + 7vw,10rem);display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;align-items:center}
+@media (min-width:56em){
+  .feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(3rem,2rem + 4vw,6rem)}
+  .feature--flip .feature-copy{order:2}
+  .feature--flip .feature-shot{order:1}
+}
+.feature .tick,.more-grid .tick,.close .tick{position:absolute;left:calc(var(--rail) - 6px);top:.5rem;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.feature-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;max-width:40rem}
+.feature-copy .fig{color:var(--ink-2)}
+.feature-copy h3{color:var(--accent);font-weight:500}
+.feature-copy h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.25rem + 3.2vw,3.75rem);line-height:.95;letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
+.feature-copy p{max-width:42ch;line-height:1.7}
+.feature-shot{position:relative;display:flex;justify-content:center;align-items:flex-start}
+.stat{position:absolute;z-index:2;background:var(--paper-2);border:1.5px solid var(--ink);padding:.6rem .8rem;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 20px 30px -24px rgba(17,17,17,.5);white-space:nowrap}
+.stat b{display:block;font-family:var(--display);font-size:1.25rem;letter-spacing:-.02em;font-weight:800;text-transform:none;line-height:1.1}
+.shot{position:relative;display:flex;justify-content:center;max-width:100%}
+.stat--tl{left:-.5rem;bottom:-1.75rem}
+.stat--br{right:-.5rem;bottom:-1.75rem}
+@media (min-width:56em){.stat--tl{left:auto;bottom:auto;top:64%;right:calc(100% - 2.5rem)}.stat--br{bottom:3.5%}.stat--br{right:auto;left:calc(100% - 2.5rem)}}
+
+/* the three shapes, as a key */
+.key{width:100%;max-width:30rem;border:1.5px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:5.5rem minmax(0,1fr)}
+.key>*{padding:.8rem .9rem;border-bottom:1px solid var(--ink);display:flex;flex-direction:column;justify-content:center}
+.key>*:nth-child(odd){border-right:1px solid var(--ink);font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;line-height:1}
+.key>*:nth-child(odd) small{font-family:var(--mono);font-weight:400;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:.3rem}
+.key>*:nth-last-child(-n+2){border-bottom:0}
+.key strong{font-weight:500;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.key span{font-size:.8125rem;color:var(--ink-2);line-height:1.5}
+.key button{appearance:none;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.35rem;color:var(--ink);align-self:flex-start}
+.key button:hover{color:var(--accent)}
+
+/* ================= THE REST grid ================= */
+.more-grid{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:clamp(5rem,3rem + 7vw,10rem)}
+.more-grid h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.25rem + 3.2vw,3.75rem);line-height:.95;letter-spacing:-.04em;margin-bottom:2rem}
+.cells{display:grid;grid-template-columns:1fr;border:1.5px solid var(--ink);background:var(--paper)}
+@media (min-width:40em){.cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64em){.cells{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cells .c{padding:1.5rem;border-bottom:1px solid var(--ink);display:flex;flex-direction:column;gap:.5rem}
+.cells h3{font-family:var(--display);font-weight:800;font-size:1.375rem;letter-spacing:-.025em;line-height:1.1}
+.cells p{font-size:.875rem;line-height:1.6;color:var(--ink-2)}
+.cells p b{color:var(--ink)}
+@media (min-width:40em){.cells .c:nth-child(odd){border-right:1px solid var(--ink)}}
+@media (min-width:64em){.cells .c:nth-child(odd){border-right:0}.cells .c:not(:nth-child(3n)){border-right:1px solid var(--ink)}.cells .c:nth-last-child(-n+3){border-bottom:0}}
+@media (min-width:40em) and (max-width:63.99em){.cells .c:nth-last-child(-n+2){border-bottom:0}}
+@media (max-width:39.99em){.cells .c:last-child{border-bottom:0}}
+/* the cell we aren't talking about yet */
+.cells .c--sealed{background:repeating-linear-gradient(-45deg,transparent 0 9px,rgba(17,17,17,.045) 9px 10px)}
+.redact{display:inline-block;height:.9em;background:var(--ink);vertical-align:-.08em;border-radius:1px}
+.cells .c--sealed .kick{color:var(--accent)}
+
+/* ================= CLOSE ================= */
+.close{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem);margin-bottom:4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;align-items:start}
+@media (min-width:56em){.close{grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:2.5rem 4rem}}
+.close h2{font-family:var(--display);font-weight:800;font-size:clamp(2.25rem,1.25rem + 4.5vw,5rem);line-height:.92;letter-spacing:-.045em;max-width:14ch;text-wrap:balance}
+.close p{max-width:42ch;margin-top:1rem;line-height:1.7}
+.block{width:100%;border:1.5px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:7rem minmax(0,1fr);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;align-self:end}
+.block span{padding:.8rem .9rem;border-bottom:1px solid var(--ink);min-height:44px;display:flex;align-items:center}
+.block span:nth-child(odd){border-right:1px solid var(--ink)}
+.block span:nth-last-child(-n+2){border-bottom:0}
+.block .big{font-family:var(--display);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;text-transform:none}
+.back{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + 3rem)}
+.back .tick{position:absolute;left:calc(var(--rail) - 6px);top:.6rem;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}
+.back a{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,1.25rem + 1.5vw,2.25rem);letter-spacing:-.03em;display:inline-flex;align-items:center;gap:.75rem;min-height:44px}
+.back a:hover{color:var(--accent)}
+.back a svg{width:.9em;height:.9em}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem;padding:2rem var(--pad);border-top:1px solid var(--ink);color:var(--ink-2);margin-top:3rem}
+
+/* ================= MOTION ================= */
+@media (prefers-reduced-motion:no-preference){
+  .hero::after{transform:scaleX(0);transform-origin:left;animation:draw 1.4s var(--ease) .1s both}
+  @keyframes draw{to{transform:scaleX(1)}}
+  .hero-copy>*{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) both}
+  .hero-copy>*:nth-child(1){animation-delay:.3s}.hero-copy>*:nth-child(2){animation-delay:.4s}.hero-copy>*:nth-child(3){animation-delay:.5s}.hero-copy>*:nth-child(4){animation-delay:.6s}
+  .hero-shot{opacity:0;transform:translateY(60px);animation:rise 1.1s var(--ease) .5s both}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*110ms)}
+  .reveal.in{opacity:1;transform:none}
+  .progress.run i{animation:fill var(--dur,4.5s) linear both}
+  @keyframes fill{to{transform:scaleX(1)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .states .scr{transition:none;transform:none}
+  .progress{display:none}
+}
+</style>
+</head>
+
+<body id="top">
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="/">56North Studio</a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#teams">Your teams</a><a href="#gameday">Game day</a><a href="#changes">Changes</a><a href="#more">More</a><a href="#invite">Invite</a>
+    </nav>
+    <div class="readout cap" aria-hidden="true"><span>56° 22′ N</span><span>Station 03</span><span>Boulder Bulls</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="appmark">
+          <img src="../icons/bulls.png" alt="" decoding="async">
+          <span><b style="font-family:var(--display);font-size:1.25rem;font-weight:800;letter-spacing:-.02em">Boulder Bulls</b><span class="meta cap">Station 03 · iOS</span></span>
+        </div>
+        <h1 id="h1">12 teams. One app.</h1>
+        <p class="lede">Always up-to-date practice, game and tournament schedules for Bulls families. <b>Live Activities on game days.</b> <b>Push notifications on changes, updates and game scores.</b> And a first screen that reshapes itself around how many teams your family follows.</p>
+        <div class="badges">
+          <a class="badge badge--ghost" href="#teams">See how it works</a>
+          <span class="note cap">Private beta · Bulls families</span>
+        </div>
+      </div>
+
+      <!-- Fig. 1: one phone, three families. The switch drives it; it also cycles on its own until touched. -->
+      <figure class="hero-shot" aria-label="Fig. 1: the first screen for one, two and three or more teams">
+        <div class="device states" id="morph">
+          <div class="screen">
+            <span class="island" aria-hidden="true"></span>
+
+            <!-- 1a · one team · Now -->
+            <div class="scr on" data-mode="1" role="img" aria-label="One team: the next practice at poster size">
+              <div class="sb">9:41<i></i></div>
+              <div class="body">
+                <div class="bhead"><span class="wm">BULLS</span><span class="lbl mute">8th Black</span></div>
+                <p class="lbl gold" style="margin-top:calc(var(--u)*18)">Next up · Practice · Tonight</p>
+                <div class="poster"><span class="t">7:30</span><span class="pm">PM</span></div>
+                <p class="place">Monarch High School</p>
+                <p>Aux Gym · Louisville</p>
+                <div class="pills"><span class="pill">Directions</span><span class="pill">Add to calendar</span></div>
+                <p class="lbl mute sec">Next 7 days</p>
+                <div class="strip">
+                  <span class="today"><em>TUE</em><strong>8</strong><i class="d"></i></span>
+                  <span><em>WED</em><strong>9</strong><i></i></span>
+                  <span><em>THU</em><strong>10</strong><i class="d"></i></span>
+                  <span><em>FRI</em><strong>11</strong><i class="r"></i></span>
+                  <span><em>SAT</em><strong>12</strong><i class="gd"></i></span>
+                  <span><em>SUN</em><strong>13</strong><i></i></span>
+                  <span><em>MON</em><strong>14</strong><i class="d"></i></span>
+                </div>
+                <p class="lbl mute sec">Next game</p>
+                <div class="gamecard">
+                  <span class="when"><small>SAT DEC 12</small>3:00</span>
+                  <span class="vs">vs Lions<small>The Big Courts · Court 2</small></span>
+                  <span class="tag">Home</span>
+                </div>
+                <p class="lbl mute sec">Game schedule</p>
+                <div class="games">
+                  <span class="w"><em>DEC 5</em><strong>W</strong><small>35–30</small></span>
+                  <span class="nx"><em>DEC 12</em><strong>3:00</strong><small>Lions</small></span>
+                  <span><em>DEC 19</em><strong>11:00</strong><small>Rams</small></span>
+                  <span><em>JAN 9</em><strong>6:15</strong><small>Comets</small></span>
+                  <span class="half"><em>JAN 16</em><strong>2:00</strong><small>Hawks</small></span>
+                </div>
+              </div>
+              <div class="tabs"><span class="on">NOW</span><span>SCHEDULE</span><span>UPDATES</span><span>STATS</span></div>
+              <span class="home-ind"></span>
+            </div>
+
+            <!-- 1b · two teams · This week, side by side -->
+            <div class="scr notabs" data-mode="2" role="img" aria-label="Two teams: this week in two columns, games outlined in gold">
+              <div class="sb">9:41<i></i></div>
+              <div class="body">
+                <div class="bhead"><span class="wm">BULLS</span><span class="lbl mute menu">2 teams</span></div>
+                <h4 class="title">This week</h4>
+                <div class="grid2">
+                  <span></span><span class="hd"><span class="tag">8th Black</span></span><span class="hd"><span class="tag">Girls 4th</span></span>
+
+                  <span class="day today">TUE<strong>8</strong></span>
+                  <span class="cell p">7:30 pm · Practice<span>Monarch HS</span></span>
+                  <span class="cell p">6:00 pm · Practice<span>Sports Center</span></span>
+
+                  <span class="day">WED<strong>9</strong></span>
+                  <span class="cell e"></span>
+                  <span class="cell p">5:30 pm · Practice<span>Sports Center</span></span>
+
+                  <span class="day">THU<strong>10</strong></span>
+                  <span class="cell p">7:30 pm · Practice<span>Monarch HS</span></span>
+                  <span class="cell e"></span>
+
+                  <span class="day">FRI<strong>11</strong></span>
+                  <span class="cell e"></span>
+                  <span class="cell gm"><span class="lbl">Game · Away</span><strong>6:15 <small>PM</small></strong><span>vs Rams</span></span>
+
+                  <span class="day">SAT<strong>12</strong></span>
+                  <span class="cell gm"><span class="lbl">Game · Home</span><strong>3:00 <small>PM</small></strong><span>vs Lions</span></span>
+                  <span class="cell gm"><span class="lbl">Game · Home</span><strong>11:00 <small>AM</small></strong><span>vs Hawks</span></span>
+
+                  <span class="day">SUN<strong>13</strong></span>
+                  <span class="cell e"></span>
+                  <span class="cell e"></span>
+
+                  <span class="day">MON<strong>14</strong></span>
+                  <span class="cell p">7:30 pm · Practice<span>Monarch HS</span></span>
+                  <span class="cell p">6:00 pm · Practice<span>Sports Center</span></span>
+                </div>
+              </div>
+              <span class="fade fade--full"></span>
+              <span class="home-ind"></span>
+            </div>
+
+            <!-- 1c · three or more teams · Next 10 days, one list -->
+            <div class="scr notabs" data-mode="3" role="img" aria-label="Three teams: one list for the next ten days, each team in its own color, with a warning where two games overlap">
+              <div class="sb">9:41<i></i></div>
+              <div class="body">
+                <div class="bhead"><span class="wm">BULLS</span><span class="lbl mute menu">3 teams</span></div>
+                <h4 class="title">Next 10 days</h4>
+                <div class="list">
+                  <div class="dayhd today"><span>TODAY · TUE DEC 8</span><span>3</span></div>
+                  <div class="row"><span class="tag t1">Girls 4th</span>6:00 pm · Practice</div>
+                  <div class="row"><span class="tag t2">7th Black</span>6:00 pm · Practice</div>
+                  <div class="row"><span class="tag t3">8th Black</span>7:30 pm · Practice</div>
+                  <div class="dayhd"><span>WED DEC 9</span><span>1</span></div>
+                  <div class="row"><span class="tag t1">Girls 4th</span>5:30 pm · Practice</div>
+                  <div class="dayhd"><span>SAT DEC 12</span><span>3</span></div>
+                  <div class="grow">
+                    <div class="top"><span class="tag t3">8th Black</span><span class="lbl gold">Game · Away</span></div>
+                    <div class="main"><strong>2:00 PM</strong><span>vs Hawks <em>· The Big Courts</em></span></div>
+                    <p class="lbl clash">Same time as Girls 4th · Sports Center</p>
+                  </div>
+                  <div class="grow">
+                    <div class="top"><span class="tag t1">Girls 4th</span><span class="lbl gold">Game · Home</span></div>
+                    <div class="main"><strong>2:00 PM</strong><span>vs Comets <em>· Sports Center</em></span></div>
+                    <p class="lbl clash">Same time as 8th Black · The Big Courts</p>
+                  </div>
+                  <div class="grow">
+                    <div class="top"><span class="tag t2">7th Black</span><span class="lbl gold">Game · Home</span></div>
+                    <div class="main"><strong>4:30 PM</strong><span>vs Lions <em>· Monarch HS</em></span></div>
+                  </div>
+                  <div class="dayhd"><span>MON DEC 14</span><span>3</span></div>
+                  <div class="row"><span class="tag t1">Girls 4th</span>6:00 pm · Practice</div>
+                  <div class="row"><span class="tag t2">7th Black</span>6:00 pm · Practice</div>
+                  <div class="row"><span class="tag t3">8th Black</span>7:30 pm · Practice</div>
+                </div>
+              </div>
+              <span class="fade fade--full"></span>
+              <span class="home-ind"></span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="switch" role="tablist" aria-label="How many teams does your family follow?">
+          <button role="tab" aria-selected="true" aria-controls="morph" data-to="1"><b>1</b>team</button>
+          <button role="tab" aria-selected="false" aria-controls="morph" data-to="2"><b>2</b>teams</button>
+          <button role="tab" aria-selected="false" aria-controls="morph" data-to="3"><b>3+</b>teams</button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <figcaption class="switch-cap cap" aria-live="polite" id="cap"><b>Fig. 1a · One team.</b> The next practice or game, at poster size.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="rail">
+
+    <!-- 01 the shapes -->
+    <article class="feature" id="teams">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 1a–1c</span>
+        <h3 class="cap">Your teams</h3>
+        <h2>One child or four. The app rearranges itself accordingly.</h2>
+        <p>Plenty of Bulls families have children on different teams, often in different gyms on the same day. So the first screen changes with the family. <b>A child on only one team gets one big display. Two get a custom week overview side by side. Three or more get an overview list.</b></p>
+      </div>
+      <div class="feature-shot reveal" style="--i:1">
+        <div class="key" role="group" aria-label="What the first screen shows">
+          <span>1<small>team</small></span>
+          <span><strong>Now</strong><span>The next practice or game, where it is, and two taps to directions or your calendar.</span><button type="button" data-to="1">Show me</button></span>
+          <span>2<small>teams</small></span>
+          <span><strong>This week</strong><span>Seven days in two columns. Games outlined in gold, practices there but subtly.</span><button type="button" data-to="2">Show me</button></span>
+          <span>3+<small>teams</small></span>
+          <span><strong>Next 10 days</strong><span>One list, each team in its own color, and a warning when two games overlap.</span><button type="button" data-to="3">Show me</button></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 game day -->
+    <article class="feature feature--flip" id="gameday">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 2</span>
+        <h3 class="cap">Game day</h3>
+        <h2>Game day lives on your Lock Screen.</h2>
+        <p>On game days a Live Activity takes over the Lock Screen and the Dynamic Island: tip-off times, back-to-backs, the wait between games, and <b>the score as the game goes on.</b> If two of your kids tip off at the same time in different gyms, the app tells you that morning so you can plan accordingly or reach out to the parent only chat for carpool requests.</p>
+      </div>
+      <figure class="feature-shot">
+        <div class="shot">
+        <div class="device reveal" style="--i:1">
+          <div class="screen">
+            <span class="island" aria-hidden="true"></span>
+            <div class="scr lock" role="img" aria-label="Lock Screen on game day: a notification about overlapping games and a back to back game day card">
+              <svg class="court" viewBox="0 0 400 300" fill="none" stroke="#FDC83A" stroke-width="1.5" aria-hidden="true"><rect x="10" y="10" width="380" height="280"/><line x1="200" y1="10" x2="200" y2="290"/><circle cx="200" cy="150" r="36"/><path d="M10 40 H70 A110 110 0 0 1 70 260 H10"/><rect x="10" y="105" width="95" height="90"/><circle cx="105" cy="150" r="36"/><path d="M390 40 H330 A110 110 0 0 0 330 260 H390"/><rect x="295" y="105" width="95" height="90"/><circle cx="295" cy="150" r="36"/></svg>
+              <div class="sb" style="justify-content:flex-end"><i></i></div>
+              <p class="date">Saturday, December 12</p>
+              <p class="clock">7:02</p>
+              <div class="notif">
+                <img src="../icons/bulls.png" alt="">
+                <div><b>Bulls <small>now</small></b>Games overlap today: 8th Black 2:00 pm at The High School and Girls 4th 2:00 pm at the Sports Center.</div>
+              </div>
+              <div class="live">
+                <div class="top"><span class="wm gold">BULLS 8TH BLACK</span><span class="lbl mute">Back to back · 2 games</span></div>
+                <div class="r"><strong>2:00 <small>PM</small></strong><span>vs Hawks<em>The Big Courts · Court 1</em></span></div>
+                <div class="r"><strong>3:00 <small>PM</small></strong><span>vs Lions<em>The Big Courts · Court 1</em></span></div>
+                <p class="lbl clash">Same time as Girls 4th · Sports Center</p>
+              </div>
+              <div class="lockbtns" aria-hidden="true"><i></i><i></i></div>
+              <span class="home-ind"></span>
+            </div>
+          </div>
+        </div>
+        <div class="stat stat--br reveal" style="--i:2"><b>Live Activity</b>Lock Screen + Dynamic Island</div>
+        </div>
+      </figure>
+    </article>
+
+    <!-- 03 changes -->
+    <article class="feature" id="changes">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="feature-copy reveal">
+        <span class="fig cap">Fig. 3</span>
+        <h3 class="cap">Changes</h3>
+        <h2>Practice moved? You'll know before you leave.</h2>
+        <p>When the Bulls change the plan, the schedule changes with it, and <b>only the families on that team get the notification.</b> Cancelled events show in orange. Moved events are purple. Nobody has to dig through an inbox to find out where to drive.</p>
+      </div>
+      <figure class="feature-shot">
+        <div class="shot">
+        <div class="device reveal" style="--i:1">
+          <div class="screen">
+            <span class="island" aria-hidden="true"></span>
+            <div class="scr" role="img" aria-label="Schedule with a practice marked changed, one cancelled, and a notification arriving">
+              <div class="sb">9:41<i></i></div>
+              <div class="notif drop">
+                <img src="../icons/bulls.png" alt="">
+                <div><b>Bulls · 8th Grade Black <small>now</small></b>Tue 12/8 practice moved to 6:00–7:30 pm</div>
+              </div>
+              <div class="body body--low">
+                <h4 class="title" style="margin-top:0!important">Schedule</h4>
+                <div class="chips"><span class="chip on">ALL</span><span class="chip">GAMES</span><span class="chip">PRACTICES</span></div>
+                <p class="lbl mute month">December</p>
+                <div class="srow hl"><span class="d">TUE<strong>8</strong></span><span class="w"><strong>Practice</strong><span>6:00–7:30 pm · Monarch HS</span></span><span class="tag ch">Changed</span></div>
+                <div class="srow x"><span class="d">WED<strong>9</strong></span><span class="w"><strong>Practice</strong><span>7:30 pm · Monarch HS</span></span><span class="tag off">Cancelled</span></div>
+                <div class="srow"><span class="d">FRI<strong>11</strong></span><span class="w"><strong>Optional shootaround</strong><span>5:00 pm · Monarch HS</span></span><span class="tag">Optional</span></div>
+                <div class="srow"><span class="d">SAT<strong>12</strong></span><span class="w"><strong>vs Hawks</strong><span>2:00 pm · The Big Courts</span></span><span class="tag">Away</span></div>
+                <div class="srow"><span class="d">SAT<strong>12</strong></span><span class="w"><strong>vs Lions</strong><span>3:00 pm · The Big Courts</span></span><span class="tag g">Home</span></div>
+                <div class="srow"><span class="d">SAT<strong>19</strong></span><span class="w"><strong>Semifinal</strong><span>9:00 am · Gold Gym</span></span><span class="tag">If we win</span></div>
+              </div>
+              <span class="fade"></span>
+              <div class="tabs"><span>NOW</span><span class="on">SCHEDULE</span><span>UPDATES</span><span>STATS</span></div>
+              <span class="home-ind"></span>
+            </div>
+          </div>
+        </div>
+        <div class="stat stat--tl reveal" style="--i:2"><b>Updates are dynamic per team</b>so only families they affect are notified</div>
+        </div>
+      </figure>
+    </article>
+
+    <!-- ================= THE REST ================= -->
+    <section class="more-grid" id="more">
+      <span class="tick" aria-hidden="true"></span>
+      <h2 class="reveal">And the small things.</h2>
+      <ul class="cells">
+        <li class="c reveal" style="--i:0"><h3>Every gym, mapped</h3><p>Tap any practice or game for directions. <b>No more guessing which entrance.</b></p></li>
+        <li class="c reveal" style="--i:1"><h3>Next up, on your Home Screen</h3><p>A widget with the next event and the three after it, <b>color-coded when you follow more than one team.</b></p></li>
+        <li class="c reveal" style="--i:2"><h3>The season, kept</h3><p>Wins, losses, scorea, +/-, streaks, and average margin. <b>Good news gets the gold.</b></p></li>
+        <li class="c reveal" style="--i:3"><h3>Tournament ready</h3><p>Back-to-backs, the wait between games, and <b>"if we win" games that show up when the teams win.</b></p></li>
+        <li class="c reveal" style="--i:4"><h3>Your team's code</h3><p>Sign in with Apple, enter your team's code, done. <b>Only Bulls families with children actively participating get in.</b></p></li>
+        <li class="c c--sealed reveal" style="--i:5"><span class="cap kick">Coming this season</span><h3><span class="redact" style="width:5.5ch"></span> <span class="redact" style="width:3ch"></span> <span class="redact" style="width:6ch"></span></h3><p>Something for the players themselves. <b>We're not saying more yet.</b></p></li>
+      </ul>
+    </section>
+
+    <!-- ================= CLOSE ================= -->
+    <section class="close" id="invite">
+      <span class="tick" aria-hidden="true"></span>
+      <div class="close-copy reveal">
+        <h2>Every grade. Every gym. One app.</h2>
+        <p>Boulder Bulls is in private beta with Bulls families now.</p>
+        <div class="badges">
+          <span class="note cap">iPhone · iOS 17.6 and up</span>
+        </div>
+      </div>
+      <div class="block reveal" style="--i:1" role="group" aria-label="Beta details">
+        <span>For</span><span class="big">Bulls families</span>
+        <span>Teams</span><span class="big">Unlimited</span>
+        <span>Price</span><span class="big">Free</span>
+        <span>Status</span><span class="big">Private beta</span>
+      </div>
+    </section>
+
+    <div class="back">
+      <span class="tick" aria-hidden="true"></span>
+      <a href="#top"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to top</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot cap">
+  <span>© <span id="year">2026</span> 56North Studio, LLC · Boulder, Colorado</span>
+  <span>Station 03 of 06</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- reveal on scroll ---- */
+  var items=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -10% 0px',threshold:.1});
+    items.forEach(function(i){io.observe(i);});
+  }else{items.forEach(function(i){i.classList.add('in');});}
+
+  /* ---- Fig. 1: one, two, three or more teams ---- */
+  var states=document.querySelectorAll('#morph .scr');
+  var tabs=document.querySelectorAll('.switch button');
+  var cap=document.getElementById('cap');
+  var bar=document.querySelector('.progress');
+  var CAPS={
+    '1':'<b>Fig. 1a · One team.</b> The next practice or game, at poster size.',
+    '2':'<b>Fig. 1b · Two teams.</b> The week side by side. Games stand out.',
+    '3':'<b>Fig. 1c · Three or more.</b> One list, ten days out, a color for each team.'
+  };
+  var DWELL=4500, current='1', timer=null, auto=!reduce;
+
+  function show(m){
+    current=m;
+    Array.prototype.forEach.call(states,function(s){s.classList.toggle('on',s.getAttribute('data-mode')===m);});
+    Array.prototype.forEach.call(tabs,function(t){t.setAttribute('aria-selected',t.getAttribute('data-to')===m?'true':'false');});
+    cap.innerHTML=CAPS[m];
+    if(bar){bar.classList.remove('run');void bar.offsetWidth;if(auto)bar.classList.add('run');}
+  }
+  function next(){show(String(current%3+1));}
+  function start(){stop();if(auto)timer=setInterval(next,DWELL);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  function choose(m){auto=false;stop();if(bar)bar.classList.remove('run');show(m);}
+
+  Array.prototype.forEach.call(tabs,function(t){
+    t.addEventListener('click',function(){choose(t.getAttribute('data-to'));});
+    t.addEventListener('keydown',function(e){
+      var i=Array.prototype.indexOf.call(tabs,t),n=null;
+      if(e.key==='ArrowRight')n=(i+1)%3;else if(e.key==='ArrowLeft')n=(i+2)%3;
+      if(n!==null){e.preventDefault();tabs[n].focus();choose(tabs[n].getAttribute('data-to'));}
+    });
+  });
+  /* "Show me" in the key scrolls back up to the phone and sets it */
+  Array.prototype.forEach.call(document.querySelectorAll('.key button'),function(b){
+    b.addEventListener('click',function(){
+      choose(b.getAttribute('data-to'));
+      document.getElementById('morph').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    });
+  });
+  /* pause the cycle while the phone is off screen */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      if(!auto)return;
+      if(en[0].isIntersecting){start();show(current);}else{stop();}
+    },{threshold:.3}).observe(document.getElementById('morph'));
+  }else{start();}
+  show('1');
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
