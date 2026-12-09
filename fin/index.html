@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fin's Adventure — A race across space and time</title>
+<meta name="description" content="Fin's Adventure. A race across space and time. A mobile game from 56North Studio, coming spring 2027.">
+<meta name="theme-color" content="#050708">
+<meta property="og:title" content="Fin's Adventure — A race across space and time">
+<meta property="og:description" content="A mobile game. Coming spring 2027.">
+<meta property="og:image" content="https://56northstudio.com/fin/poster-1600.jpg">
+<style>
+/* Placeholder: the key art poster is the whole page. Ground matches the poster's dark edges. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050708}
+body{
+  min-height:100vh;min-height:100dvh;
+  display:grid;place-items:center;
+  padding:clamp(0px,2vh,1.5rem) 0;
+  background:radial-gradient(70% 60% at 50% 40%,#0e1b1c 0%,#050708 70%);
+}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{
+  display:block;
+  width:auto;height:auto;
+  max-width:100vw;
+  max-height:calc(100dvh - 2 * clamp(0px,2vh,1.5rem));
+  aspect-ratio:2/3;
+  box-shadow:0 40px 80px rgba(0,0,0,.55);
+}
+@media (max-aspect-ratio:2/3){ /* tall phones: full width, scroll if it runs long */
+  body{padding:0}
+  img{width:100vw;max-height:none;box-shadow:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  img{animation:in 1.2s cubic-bezier(.16,1,.3,1) both}
+  @keyframes in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Fin's Adventure</h1>
+  <img src="poster-1600.jpg"
+       srcset="poster-1600.jpg 1600w, poster-2400.jpg 2400w"
+       sizes="(max-aspect-ratio:2/3) 100vw, 66.7vh"
+       width="1600" height="2400"
+       alt="Fin's Adventure key art: Fin and his crew run through a rainy voxel town as a giant figure in a hat reaches down. A race across space and time. A mobile game. Coming spring 2027."
+       decoding="async" fetchpriority="high">
+</main>
+</body>
+</html>
