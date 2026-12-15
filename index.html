@@ -12,7 +12,7 @@
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>56North Studio — iOS apps and mobile games</title>
-<meta name="description" content="56North Studio designs and builds iOS apps, macOS apps, and mobile games in Boulder, Colorado. Fin's Adventure, Schoolcase, Boulder Bulls, Orbit, The 12 Eras Method and The Walpole Barn.">
+<meta name="description" content="56North Studio designs and builds iOS apps, macOS apps, and mobile games in Boulder, Colorado. Fin's Adventure, Schoolcase, Boulder Bulls, Orbit, The 12 Eras Method, The Walpole Barn and Portal.">
 <meta name="theme-color" content="#F3F1EA">
 <meta property="og:title" content="56North Studio">
 <meta property="og:description" content="We are an independent studio developing iOS apps and mobile games.">
@@ -91,9 +91,9 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 /* the end labels step out of the way while the stations are being magnified */
 .lat{transition:filter .3s}
 .line.is-mag .lat{filter:opacity(0)}
-@media (max-width:74.99em){.lat{display:none}}
+@media (max-width:94.99em){.lat{display:none}}
 
-.stations{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;max-width:84rem;margin:0 auto}
+.stations{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1rem;max-width:84rem;margin:0 auto}
 .station{
   position:relative;display:flex;flex-direction:column;align-items:center;
   /* icon + stem + marker end with the marker centred on the line */
@@ -162,7 +162,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
   .station .stem{transform:scaleY(0);animation:stem .6s var(--ease) both}
   .station .mark::after{animation:pulse 1.4s var(--ease) both}
   .station .label{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) both}
-  .station:nth-child(1){--d:.9s}.station:nth-child(2){--d:1.1s}.station:nth-child(3){--d:1.3s}.station:nth-child(4){--d:1.5s}.station:nth-child(5){--d:1.7s}.station:nth-child(6){--d:1.9s}
+  .station:nth-child(1){--d:.9s}.station:nth-child(2){--d:1.1s}.station:nth-child(3){--d:1.3s}.station:nth-child(4){--d:1.5s}.station:nth-child(5){--d:1.7s}.station:nth-child(6){--d:1.9s}.station:nth-child(7){--d:2.1s}
   .station .icon{animation-delay:var(--d)}
   .station .stem{animation-delay:calc(var(--d) + .35s)}
   .station .mark::after{animation-delay:calc(var(--d) + .75s)}
@@ -285,6 +285,18 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
           <h2 class="name">The Walpole Barn</h2>
           <span class="meta cap">Station 06 · iOS</span>
           <p class="one">Exclusive events and seasonal memberships.</p>
+          <span class="soon cap">In development</span>
+        </div>
+      </article>
+
+      <article class="station">
+        <span class="icon icon--still" aria-hidden="true"><img src="icons/portal.svg" alt="" decoding="async"><span class="ph"></span></span>
+        <span class="stem" aria-hidden="true"></span>
+        <span class="mark" aria-hidden="true"></span>
+        <div class="label">
+          <h2 class="name">Portal</h2>
+          <span class="meta cap">Station 07 · Web</span>
+          <p class="one">Turn your email into a custom-made magazine.</p>
           <span class="soon cap">In development</span>
         </div>
       </article>
