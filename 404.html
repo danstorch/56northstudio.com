@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5CX5QNDG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — 56North Studio</title>
+<meta name="description" content="There is no page at this address on 56northstudio.com.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* GitHub Pages serves this file for any address that doesn't exist, at that address.
+   So every link and file here starts with "/": a relative path would break. */
+
+:root{
+  --paper:#F3F1EA;
+  --ink:#111111;
+  --ink-2:#6B6B66;
+  --rule:rgba(17,17,17,.04);
+  --accent:#C8461E;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.25rem,.75rem + 2.5vw,3rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+html,body{overflow-x:clip;max-width:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:.9375rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 119px,var(--rule) 119px 120px),
+    repeating-linear-gradient(90deg,transparent 0 119px,var(--rule) 119px 120px);
+}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+::selection{background:var(--ink);color:var(--paper)}
+.cap{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+
+.sheet{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+
+/* ================= HEADER ================= */
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 1rem;padding:1.5rem var(--pad)}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;min-height:44px;display:inline-flex;align-items:center}
+.readout{display:none;gap:1.5rem;color:var(--ink-2)}
+@media (min-width:56em){.readout{display:flex}}
+.mail{min-height:44px;display:inline-flex;align-items:center;font-size:.8125rem;text-decoration:underline;text-underline-offset:5px}
+.mail:hover{color:var(--accent)}
+
+/* ================= TOP: the number, set like the mark ================= */
+.top{
+  padding:clamp(.5rem,.25rem + 1vw,1.5rem) var(--pad) 0;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;
+}
+.coord{font-family:var(--display);font-weight:800;line-height:.82;letter-spacing:-.06em;font-size:clamp(3rem,1.5rem + 6vw,6.5rem)}
+.coord .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.coord .w span{display:inline-block}
+.top p{max-width:36ch;line-height:1.7;padding-bottom:.35rem;font-size:.875rem}
+
+/* ================= THE LINE, with one empty station ================= */
+.line{
+  position:relative;
+  --size:clamp(5.5rem,10.5vw,9.5rem);
+  --y:calc(var(--size) + 2.5rem + 1rem);
+  margin-top:clamp(3rem,2rem + 5vw,7rem);
+  padding:0 var(--pad);
+}
+.line::before{content:"";position:absolute;left:0;right:0;top:var(--y);height:2px;background:var(--ink)}
+.line::after{content:"";position:absolute;left:0;right:0;top:calc(var(--y) - 8px);height:18px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 120px)}
+
+.station{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-top:calc(var(--y) - var(--size) - 2.5rem + 2px);max-width:26rem}
+/* where an icon would stand: an empty outline in the icons' shape */
+.gap{display:block;width:var(--size);aspect-ratio:1;border:2px dashed var(--ink-2);border-radius:22.5%;opacity:.55}
+.stem{width:0;height:2.5rem;border-left:2px dashed var(--ink-2);margin-left:calc(var(--size) / 2 - 1px);transform-origin:top}
+.mark{width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);margin-top:-8px;margin-left:calc(var(--size) / 2 - 7px);position:relative;z-index:1}
+.label{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:1.75rem}
+.label .name{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,1rem + 1.6vw,2.25rem);letter-spacing:-.03em;line-height:1}
+.label .one{max-width:34ch;margin-top:.35rem;line-height:1.6;font-size:.875rem;text-wrap:pretty}
+.label .go{margin-top:.5rem;min-height:44px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent);font-size:.8125rem}
+.label .go:hover{color:var(--accent)}
+.label .go svg{width:.9em;height:.9em;transition:transform .6s var(--ease)}
+.label .go:hover svg{transform:translateY(-4px)}
+
+/* ================= FOOT ================= */
+.foot{display:flex;justify-content:flex-end;align-items:flex-end;gap:2rem;flex-wrap:wrap;padding:clamp(2rem,1rem + 3vw,4rem) var(--pad) 2rem}
+.block{width:min(26rem,100%);border:1.5px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:6.5rem minmax(0,1fr);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+.block span,.block a{padding:.7rem .9rem;border-bottom:1px solid var(--ink);min-height:44px;display:flex;align-items:center}
+.block span:nth-child(odd){border-right:1px solid var(--ink)}
+.block span:nth-last-child(2),.block a:last-child{border-bottom:0}
+.block a{text-transform:none;text-decoration:underline;text-underline-offset:4px}
+.block a:hover{color:var(--accent)}
+
+/* ================= MOTION ================= */
+@media (prefers-reduced-motion:no-preference){
+  .coord .w span{transform:translateY(110%);animation:up 1s var(--ease) both}
+  .coord .w:nth-child(1) span{animation-delay:.1s}
+  .coord .w:nth-child(2) span{animation-delay:.18s}
+  .coord .w:nth-child(3) span{animation-delay:.26s}
+  @keyframes up{to{transform:none}}
+  .top p{opacity:0;animation:fade .9s var(--ease) .6s both}
+  @keyframes fade{to{opacity:1}}
+  .line::before{transform:scaleX(0);transform-origin:left;animation:draw 1.6s var(--ease) .5s both}
+  @keyframes draw{to{transform:scaleX(1)}}
+  .line::after{opacity:0;animation:fade .8s var(--ease) 1.4s both}
+  .gap{opacity:0;animation:gap .9s var(--ease) .9s both}
+  @keyframes gap{to{opacity:.55}}
+  .stem{transform:scaleY(0);animation:stem .6s var(--ease) 1.25s both}
+  @keyframes stem{to{transform:scaleY(1)}}
+  .label{opacity:0;transform:translateY(14px);animation:rise .9s var(--ease) 1.4s both}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .foot{opacity:0;animation:fade .9s var(--ease) 1.8s both}
+}
+
+/* ================= NARROW: the line stands up on the left, as on the home page ================= */
+@media (max-width:64em){
+  .sheet{grid-template-rows:auto auto auto auto}
+  .line{--y:0;margin-top:2.5rem;padding:0}
+  .line::before{top:auto;left:calc(var(--pad) + .4rem);right:auto;width:2px;height:100%}
+  .line::after{display:none}
+  .station{padding:1rem var(--pad) 1rem calc(var(--pad) + 2.5rem);--size:6.5rem;max-width:none}
+  .stem{display:none}
+  .mark{position:absolute;left:calc(var(--pad) + .4rem - 6px);top:calc(1rem + var(--size) * .5 - 7px);margin:0}
+  .label{margin-top:1rem}
+}
+@media (max-width:23em){
+  .block{grid-template-columns:4.75rem minmax(0,1fr)}
+  .block a{letter-spacing:0}
+}
+</style>
+</head>
+
+<body>
+<div class="sheet">
+
+  <header class="header">
+    <a class="brand" href="/">56North Studio</a>
+    <div class="readout cap" aria-hidden="true"><span>Position unknown</span><span>Off the sheet</span></div>
+    <a class="mail" href="mailto:hello@56northstudio.com">hello@56northstudio.com</a>
+  </header>
+
+  <section class="top" aria-labelledby="coord">
+    <h1 class="coord" id="coord" aria-label="404. Page not found."><span class="w"><span>4</span></span><span class="w"><span>0</span></span><span class="w"><span>4</span></span></h1>
+    <p>Well shoot, it looks like you're off course. Sorry to say there's no page at this address.</p>
+  </section>
+
+  <section class="line" aria-label="Nothing here">
+    <div class="station">
+      <span class="gap" aria-hidden="true"></span>
+      <span class="stem" aria-hidden="true"></span>
+      <span class="mark" aria-hidden="true"></span>
+      <div class="label">
+        <h2 class="name">No station here.</h2>
+        <p class="one">The link you followed may be out of date, or the page hasn't been built yet.</p>
+        <a class="go" href="/"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 14V3M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg> Let's head north</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="block">
+      <span>Studio</span><span>56North Studio, LLC</span>
+      <span>Base</span><span>Boulder, Colorado</span>
+      <span>Makes</span><span>iOS and macOS apps &amp; mobile games</span>
+      <span>Contact</span><a href="mailto:hello@56northstudio.com">hello@56northstudio.com</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
